@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中学受験イベントカレンダー 2026｜武蔵中原60分圏</title>
+<style>
+/* 外部フォント依存なし・完全自己完結 */
+:root {
+  --ink: #1a1410;
+  --paper: #faf7f2;
+  --accent: #c0392b;
+  --gold: #d4a843;
+  --muted: #7a7060;
+  --card: #ffffff;
+  --border: #e0d8cc;
+  --sh: 0 2px 12px rgba(26,20,16,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* ヘッダー */
+header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 22px 16px 16px;
+  text-align: center;
+}
+.h-sub { font-size: 10px; letter-spacing: 2px; color: var(--gold); margin-bottom: 6px; }
+h1 { font-size: 20px; font-weight: 900; line-height: 1.3; }
+h1 em { color: var(--gold); font-style: normal; }
+.h-desc { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+/* タブ */
+.tab-bar {
+  background: var(--card);
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tab-btn.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+/* フィルター */
+.filter-bar {
+  background: #f0ede7;
+  border-bottom: 1px solid var(--border);
+  padding: 9px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fl { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.fbtn {
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fbtn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* メイン */
+main { padding: 14px; max-width: 700px; margin: 0 auto; }
+/* 一括DL */
+.dl-wrap { margin-bottom: 14px; }
+.dl-btn {
+  width: 100%;
+  padding: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.dl-btn:active { background: #a93226; }
+.dl-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 5px; }
+/* 注意 */
+.notice {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  color: #78350f;
+  line-height: 1.7;
+}
+.notice b { display: block; font-size: 12px; margin-bottom: 2px; }
+/* 月ヘッダー */
+.mh {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--ink);
+}
+/* イベントカード */
+.ev {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px 9px;
+  margin-bottom: 7px;
+  box-shadow: var(--sh);
+  display: flex;
+  gap: 10px;
+}
+.db { flex-shrink: 0; width: 38px; text-align: center; }
+.db-day { font-size: 20px; font-weight: 900; line-height: 1; }
+.db-wd { font-size: 10px; font-weight: 600; margin-top: 2px; border-radius: 3px; padding: 1px 3px; }
+.sat { background: #dbeafe; color: #1d4ed8; }
+.sun { background: #fee2e2; color: #b91c1c; }
+.wk  { background: #f3f4f6; color: #374151; }
+.eb { flex: 1; min-width: 0; }
+.em { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 3px; }
+.tag { font-size: 10px; padding: 2px 7px; border-radius: 12px; font-weight: 600; white-space: nowrap; }
+.t-open { background: #fef3c7; color: #92400e; }
+.t-fes  { background: #dcfce7; color: #14532d; }
+.t-sod  { background: #dbeafe; color: #1e3a8a; }
+.t-set  { background: #f3e8ff; color: #4c1d95; }
+.t-nat  { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.t-prv  { background: #fff7ed; color: #7c2d12; border: 1px solid #fdba74; }
+.sname { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.edt   { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.edt b { color: var(--ink); font-weight: 600; }
+.ac    { font-size: 10px; color: #bbb; margin-top: 2px; }
+.ea    { margin-top: 7px; display: flex; gap: 5px; flex-wrap: wrap; }
+.abtn  {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1.5px solid;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fff;
+}
+.abtn-g { border-color: #4285f4; color: #4285f4; }
+.abtn-g:hover { background: #4285f4; color: #fff; }
+.abtn-i { border-color: var(--accent); color: var(--accent); }
+.abtn-i:hover { background: var(--accent); color: #fff; }
+/* 学校一覧 */
+.scl { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.sc  { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; box-shadow: var(--sh); }
+.sc-h { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 5px; }
+.sbadge { font-size: 9px; padding: 2px 6px; border-radius: 10px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.sb-p { background: #fef3c7; color: #92400e; }
+.sb-n { background: #dcfce7; color: #14532d; }
+.sc-name { font-size: 13px; font-weight: 700; }
+.sc-name a { color: var(--ink); text-decoration: none; }
+.sc-name a:hover { text-decoration: underline; }
+.sc-m { font-size: 11px; color: var(--muted); line-height: 1.8; }
+.ltag { display: inline-block; background: #e8f4fd; color: #1a5276; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 500; margin-right: 4px; }
+.ttag { display: inline-block; background: #f0fff4; color: #1a5c2a; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 500; margin-right: 4px; }
+/* ガイド */
+.guide { padding: 4px 0; }
+.guide-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.mtabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.mt { padding: 5px 12px; border-radius: 6px; border: 1.5px solid var(--border); font-size: 12px; font-weight: 500; cursor: pointer; background: #fff; font-family: inherit; }
+.mt.on { background: #2980b9; border-color: #2980b9; color: #fff; }
+.mc { display: none; }
+.mc.on { display: block; }
+.sbox { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.gs { display: flex; gap: 10px; margin-bottom: 12px; }
+.gn { flex-shrink: 0; width: 24px; height: 24px; background: var(--ink); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.gt { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.gd { font-size: 11px; color: var(--muted); line-height: 1.6; }
+.gd code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 10px; color: #2980b9; }
+/* 性別フィルター */
+.fbar2 {
+  background: #e8f4e8;
+  border-bottom: 1px solid var(--border);
+  padding: 7px 14px;
+  position: sticky;
+  top: 43px;
+  z-index: 98;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fbtn-g { border-color: #e879a0 !important; }
+.fbtn-g.on { background: #e879a0 !important; border-color: #e879a0 !important; }
+.fbtn-b { border-color: #3b82f6 !important; }
+.fbtn-b.on { background: #3b82f6 !important; border-color: #3b82f6 !important; }
+/* 公式確定バッジ */
+.verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 10px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+/* empty */
+.empty { text-align: center; padding: 28px; color: var(--muted); font-size: 13px; display: none; }
+.empty.on { display: block; }
+/* 非表示 */
+.hidden { display: none !important; }
+/* 性別バッジ */
+.g-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+.g-f  { background: #fce7f3; color: #9d174d; }
+.g-m  { background: #dbeafe; color: #1e40af; }
+.g-co { background: #f0fdf4; color: #14532d; }
+/* 公式確定バッジ */
+.cf-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 10px; font-weight: 700;
+  color: #15803d; background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 10px; padding: 2px 7px;
+  white-space: nowrap;
+}
+
+/* 合同説明会タブ */
+.fair-list { padding: 8px 12px 24px; }
+.fair-month { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); padding: 14px 4px 6px; border-bottom: 1px solid var(--border); margin-bottom: 8px; text-transform: uppercase; }
+.fair-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-left: 4px solid #7c3aed;
+}
+.fair-card.cat-kanagawa { border-left-color: #0ea5e9; }
+.fair-card.cat-tokyo    { border-left-color: #f59e0b; }
+.fair-card.cat-kanto    { border-left-color: #10b981; }
+.fair-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.fair-meta { font-size: 11px; color: var(--muted); line-height: 1.7; }
+.fair-schools { font-size: 11px; color: var(--ink); margin-top: 6px; background: #f5f3ef; border-radius: 6px; padding: 6px 10px; line-height: 1.7; }
+.fair-link { display: inline-block; margin-top: 6px; font-size: 11px; color: #7c3aed; text-decoration: none; font-weight: 600; }
+.fair-link:hover { text-decoration: underline; }
+.fair-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-right: 4px; white-space: nowrap; }
+.fb-kanagawa { background: #e0f2fe; color: #0369a1; }
+.fb-tokyo    { background: #fef3c7; color: #92400e; }
+.fb-kanto    { background: #d1fae5; color: #065f46; }
+.fb-free     { background: #f3e8ff; color: #6b21a8; }
+/* 合同説明会フィルター */
+.fair-filter {
+  background: #f5f0ff;
+  border-bottom: 1px solid #d8b4fe;
+  padding: 9px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fair-filter .fbtn.on { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.fair-filter .fbtn { border-color: #c4b5fd; }
+
+
+/* ===== 駅検索タブ ===== */
+.search-wrap { padding: 16px 14px 32px; max-width: 680px; margin: 0 auto; }
+.search-box {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+.search-title { font-size: 15px; font-weight: 900; margin-bottom: 4px; }
+.search-sub { font-size: 11px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+.search-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.station-input {
+  flex: 1; min-width: 160px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+}
+.station-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.time-select {
+  padding: 10px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  cursor: pointer;
+}
+.search-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.search-btn:hover { background: #1d4ed8; }
+.search-btn:disabled { background: #93c5fd; cursor: not-allowed; }
+.search-loading {
+  display: none;
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.search-loading.on { display: block; }
+.search-spinner {
+  display: inline-block;
+  width: 22px; height: 22px;
+  border: 3px solid #e0d8cc;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.search-result-header {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.search-result-title { font-weight: 800; font-size: 15px; color: #1e40af; margin-bottom: 4px; }
+.search-result-note { font-size: 11px; color: #6b7280; margin-top: 4px; }
+.search-school-list { margin-bottom: 16px; }
+.search-school-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-left: 4px solid #2563eb;
+}
+.search-school-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.search-school-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.search-school-time { 
+  display: inline-block; font-size: 12px; font-weight: 700;
+  background: #dbeafe; color: #1e40af;
+  padding: 2px 10px; border-radius: 12px; margin-right: 6px;
+}
+.search-ev-list { margin-top: 8px; }
+.search-ev-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid #f0ede7;
+  font-size: 12px;
+}
+.search-ev-date { color: var(--muted); white-space: nowrap; min-width: 80px; }
+.search-ev-type { 
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 8px;
+  white-space: nowrap;
+}
+.search-ev-title { flex: 1; }
+.search-ev-cal { display: flex; gap: 4px; }
+.search-ev-cal a, .search-ev-cal button {
+  font-size: 10px; padding: 2px 7px; border-radius: 8px;
+  text-decoration: none; border: none; cursor: pointer; font-family: inherit; white-space: nowrap;
+}
+.no-ev { font-size: 11px; color: #9ca3af; padding: 4px 0; }
+.search-empty { text-align: center; padding: 28px; color: var(--muted); font-size: 13px; }
+.search-error { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 16px; color: #991b1b; font-size: 13px; margin-bottom: 12px; display: none; }
+.search-error.on { display: block; }
+.preset-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.preset-btn { 
+  font-size: 11px; padding: 4px 10px; border-radius: 14px;
+  border: 1.5px solid #93c5fd; background: #eff6ff; color: #1e40af;
+  cursor: pointer; font-family: inherit;
+}
+.preset-btn:hover { background: #dbeafe; }
+.search-dl-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.search-dl-btn { background: var(--accent); color: #fff; border: none; border-radius: 20px; padding: 6px 16px; font-size: 12px; cursor: pointer; font-weight: 700; font-family: inherit; }
+
+footer { text-align: center; padding: 16px 16px 28px; font-size: 11px; color: var(--muted); line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-sub">武蔵中原駅 乗り換え込み片道60分以内 ／ 私立・国立</div>
+  <h1>中学受験イベント<em>カレンダー</em><br>2026</h1>
+  <div class="h-desc">オープンキャンパス・学園祭・学校説明会・個別相談会 全66校 203イベント掲載 ／ 合同説明会24件</div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn on" onclick="showTab('cal',this)">📅 イベント一覧</button>
+  <button class="tab-btn"    onclick="showTab('sch',this)">🏫 対象校一覧（66校）</button>
+  <button class="tab-btn"    onclick="showTab('fair',this)">🤝 合同説明会</button>
+  <button class="tab-btn"    onclick="showTab('srch',this)">🔍 駅から検索</button>
+  <button class="tab-btn"    onclick="showTab('gd', this)">📱 カレンダー追加方法</button>
+</div>
+
+<div class="filter-bar" id="fbar">
+  <span class="fl">種別：</span>
+  <button class="fbtn on" onclick="filtTy('all',this)">すべて</button>
+  <button class="fbtn"    onclick="filtTy('opn',this)">オープンキャンパス</button>
+  <button class="fbtn"    onclick="filtTy('fes',this)">学園祭</button>
+  <button class="fbtn"    onclick="filtTy('sod',this)">個別相談</button>
+  <button class="fbtn"    onclick="filtTy('set',this)">説明会</button>
+</div>
+<div class="fbar2" id="fbar2">
+  <span class="fl">通学：</span>
+  <button class="fbtn on" onclick="filtG('all',this)">すべて</button>
+  <button class="fbtn fbtn-g" onclick="filtG('f',this)">👧 女子が通学可能</button>
+  <button class="fbtn fbtn-b" onclick="filtG('m',this)">👦 男子が通学可能</button>
+</div>
+
+<!-- 合同説明会フィルターバー（初期非表示） -->
+<div class="fair-filter" id="fair-fbar" style="display:none;">
+  <span class="fl">エリア：</span>
+  <button class="fbtn on" onclick="filtFair('all',this)">すべて</button>
+  <button class="fbtn"    onclick="filtFair('kanagawa',this)">神奈川</button>
+  <button class="fbtn"    onclick="filtFair('tokyo',this)">東京</button>
+  <button class="fbtn"    onclick="filtFair('kanto',this)">その他首都圏</button>
+  <button onclick="dlAllFairICS()" style="margin-left:6px;background:#7c3aed;color:#fff;border:none;border-radius:20px;padding:4px 12px;font-size:11px;cursor:pointer;font-weight:700;white-space:nowrap;">📱 全件.ics DL</button>
+</div>
+
+
+<main>
+
+<!-- カレンダービュー -->
+<div id="v-cal">
+  <div class="notice">
+    <b>⚠️ 日程は参考情報です</b>
+    掲載日程は各校の例年パターンおよび公開済み情報を基にした参考情報です。正式な2026年日程は各校の公式HPで必ずご確認ください。
+  </div>
+  <div class="dl-wrap">
+    <button class="dl-btn" onclick="dlAll()">📅 表示中のイベントを全件 .ics でダウンロード</button>
+    <div class="dl-note">ダウンロード後 → iPhoneの「ファイル」アプリで開く → Googleカレンダーに追加</div>
+  </div>
+  <div id="ev-list"></div>
+  <div id="empty" class="empty">該当するイベントがありません</div>
+</div>
+
+<!-- 学校一覧ビュー -->
+<div id="v-sch" class="hidden">
+  <div id="sc-list"></div>
+</div>
+
+<!-- ガイドビュー -->
+<div id="v-gd" class="hidden">
+  <div class="guide">
+    <div class="guide-title">📱 iPhoneのGoogleカレンダーへの追加方法</div>
+    <div class="mtabs">
+      <button class="mt on" onclick="showM('ical',this)">方法①　.icsファイル（おすすめ）</button>
+      <button class="mt"    onclick="showM('gcal',this)">方法②　Googleカレンダーリンク</button>
+    </div>
+    <div id="m-ical" class="mc on">
+      <div class="sbox">
+        <div class="gs"><div class="gn">1</div><div><div class="gt">「全件ダウンロード」ボタンをタップ</div><div class="gd">イベント一覧タブの赤いボタンをタップすると <code>.ics</code> ファイルがダウンロードされます。</div></div></div>
+        <div class="gs"><div class="gn">2</div><div><div class="gt">iPhoneの「ファイル」アプリで開く</div><div class="gd">ダウンロードフォルダの <code>chugaku_events_2026.ics</code> をタップします。</div></div></div>
+        <div class="gs"><div class="gn">3</div><div><div class="gt">「カレンダーに追加」→「Googleカレンダー」を選択</div><div class="gd">iPhone設定→「カレンダー」→「アカウント」にGoogleが登録されている必要があります。</div></div></div>
+        <div class="gs"><div class="gn">4</div><div><div class="gt">Googleカレンダーアプリで確認</div><div class="gd">数分後にGoogleカレンダーアプリに反映されます。</div></div></div>
+      </div>
+    </div>
+    <div id="m-gcal" class="mc">
+      <div class="sbox">
+        <div class="gs"><div class="gn">1</div><div><div class="gt">各イベントの「📅 Googleカレンダー」をタップ</div><div class="gd">ブラウザでGoogleカレンダーのイベント追加ページが開きます。</div></div></div>
+        <div class="gs"><div class="gn">2</div><div><div class="gt">「保存」をタップ</div><div class="gd">Googleアカウントにログインした状態でタップすると自動的にカレンダーに追加されます。</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 駅検索ビュー -->
+<div id="v-srch" class="hidden">
+  <div class="search-wrap">
+    <div class="search-box">
+      <div class="search-title">🔍 任意の駅から60分以内を検索</div>
+      <div class="search-sub">出発駅を入力すると、その駅から乗り換え込みで指定時間以内に到達できる学校のイベントだけを表示します。<br>AIが首都圏の路線・乗り換えを考慮して所要時間を計算します。</div>
+      <div class="search-row">
+        <input class="station-input" id="station-input" type="text" placeholder="例：新宿、自由が丘、横浜…" />
+        <select class="time-select" id="time-limit">
+          <option value="30">30分以内</option>
+          <option value="45">45分以内</option>
+          <option value="60" selected>60分以内</option>
+          <option value="90">90分以内</option>
+        </select>
+        <button class="search-btn" id="search-btn" onclick="doStationSearch()">検索</button>
+      </div>
+      <div class="preset-btns">
+        <span style="font-size:11px;color:var(--muted);">よく使う駅：</span>
+        <button class="preset-btn" onclick="setStation('渋谷')">渋谷</button>
+        <button class="preset-btn" onclick="setStation('新宿')">新宿</button>
+        <button class="preset-btn" onclick="setStation('横浜')">横浜</button>
+        <button class="preset-btn" onclick="setStation('品川')">品川</button>
+        <button class="preset-btn" onclick="setStation('池袋')">池袋</button>
+        <button class="preset-btn" onclick="setStation('目黒')">目黒</button>
+        <button class="preset-btn" onclick="setStation('二子玉川')">二子玉川</button>
+        <button class="preset-btn" onclick="setStation('自由が丘')">自由が丘</button>
+        <button class="preset-btn" onclick="setStation('中目黒')">中目黒</button>
+        <button class="preset-btn" onclick="setStation('溝の口')">溝の口</button>
+        <button class="preset-btn" onclick="setStation('川崎')">川崎</button>
+        <button class="preset-btn" onclick="setStation('武蔵中原')">武蔵中原</button>
+      </div>
+    </div>
+    <div class="search-error" id="search-error"></div>
+    <div class="search-loading" id="search-loading">
+      <span class="search-spinner"></span>AIが路線・乗り換えを計算中…
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+<!-- 合同説明会ビュー -->
+<div id="v-fair" class="hidden">
+  <div class="fair-list" id="fair-list"></div>
+</div>
+
+</main>
+
+<footer>
+  掲載情報は参考情報です。最新情報は各校公式HPでご確認ください。<br>
+  武蔵中原駅（JR南武線）→武蔵小杉乗換を基準に、乗り換え込み60分以内で到達できる学校を掲載。
+</footer>
+
+<script>
+var S = [
+  {id:"hosei2",       name:"法政大学第二中学校",              t:"p", line:"武蔵小杉駅 徒歩10分",                       tm:"約12分", area:"川崎市中原区",    url:"https://www.hosei2.ed.jp/", g:"co"},
+  {id:"koritsu",      name:"カリタス女子中学校",              t:"p", line:"小田急線「読売ランド前」徒歩10分",          tm:"約40分", area:"川崎市多摩区",    url:"https://www.caritas.ed.jp/", g:"f"},
+  {id:"chofu",        name:"田園調布学園中等部",              t:"p", line:"東急東横線「田園調布」徒歩8分",             tm:"約17分", area:"世田谷区",        url:"https://www.chofu.ed.jp/", g:"f"},
+  {id:"senzoku",      name:"洗足学園中学校",                  t:"p", line:"東急田園都市線「溝の口」徒歩8分",           tm:"約20分", area:"川崎市高津区",    url:"https://www.senzoku-gakuen.ed.jp/", g:"f"},
+  {id:"keio_p",       name:"慶應義塾普通部",                  t:"p", line:"東急東横線 日吉駅 徒歩15分",                 tm:"約20分", area:"横浜市港北区",    url:"https://www.kf.keio.ac.jp/", g:"m"},
+  {id:"nihon_h",      name:"日本大学中学校",                  t:"p", line:"東急東横線 日吉駅 徒歩12分",                 tm:"約20分", area:"横浜市港北区",    url:"https://jhs.nihon-u.ac.jp/", g:"co"},
+  {id:"kogakuin",     name:"攻玉社中学校",                    t:"p", line:"東急目黒線「不動前」徒歩3分",               tm:"約28分", area:"品川区",          url:"https://kogyokusha.ed.jp/", g:"m"},
+  {id:"tcu",          name:"東京都市大学等々力中学校",        t:"p", line:"東急大井町線「等々力」徒歩10分",            tm:"約26分", area:"世田谷区",        url:"https://www.tcu-todoroki.ed.jp/", g:"co"},
+  {id:"morimura",     name:"森村学園中等部",                  t:"p", line:"東急田園都市線 つくし野駅 徒歩5分",          tm:"約35分", area:"横浜市緑区",      url:"https://www.morimura.ac.jp/", g:"co"},
+  {id:"toin",         name:"桐蔭学園中等教育学校",            t:"p", line:"東急田園都市線 市ヶ尾駅 バス10分",           tm:"約38分", area:"横浜市青葉区",    url:"https://toin.ac.jp/", g:"co"},
+  {id:"chuoyo",       name:"中央大学附属横浜中学校",          t:"p", line:"市営地下鉄 センター南駅 徒歩10分",           tm:"約40分", area:"横浜市都筑区",    url:"https://www.yokohama-js.chuo-u.ac.jp/", g:"co"},
+  {id:"meisei",       name:"明治学院中学校",                  t:"p", line:"東急目黒線 白金台駅 徒歩6分",               tm:"約30分", area:"港区",            url:"https://www.mguhs.ac.jp/", g:"f"},
+  {id:"hiroo",        name:"広尾学園中学校",                  t:"p", line:"東京メトロ日比谷線「広尾」徒歩1分",         tm:"約38分", area:"港区",            url:"https://www.hiroogakuen.ed.jp/", g:"co"},
+  {id:"azabu",        name:"麻布中学校",                      t:"p", line:"東京メトロ日比谷線「広尾」徒歩10分",        tm:"約38分", area:"港区",            url:"https://www.azabu-jh.ed.jp/", g:"m"},
+  {id:"keio_c",       name:"慶應義塾中等部",                  t:"p", line:"都営三田線 三田駅 徒歩7分",                 tm:"約35分", area:"港区",            url:"https://www.kmc.keio.ac.jp/", g:"co"},
+  {id:"shiba",        name:"芝中学校",                        t:"p", line:"都営三田線・浅草線「三田」徒歩5分",         tm:"約32分", area:"港区",            url:"https://www.shiba.ac.jp/", g:"m"},
+  {id:"shinajo",      name:"品川女子学院中等部",              t:"p", line:"JR横須賀線 品川→北品川 徒歩",              tm:"約28分", area:"品川区",          url:"https://www.shinagawajoshigakuin.jp/", g:"f"},
+  {id:"koran",        name:"香蘭女学校中等科",                t:"p", line:"JR横須賀線 西大井駅 徒歩8分",              tm:"約22分", area:"品川区",          url:"https://www.koran.ed.jp/", g:"f"},
+  {id:"seiryo",       name:"青稜中学校",                      t:"p", line:"東急大井町線 下神明駅 徒歩1分",             tm:"約25分", area:"品川区",          url:"https://www.seiryo-js.ed.jp/", g:"co"},
+  {id:"komaba",       name:"駒場東邦中学校",                  t:"p", line:"京王井の頭線「駒場東大前」徒歩1分",         tm:"約35分", area:"世田谷区",        url:"https://www.komabatolho.ed.jp/", g:"m"},
+  {id:"tokiwamatu",   name:"トキワ松学園中学校",              t:"p", line:"東急目黒線 洗足駅 徒歩5分",                 tm:"約28分", area:"目黒区",          url:"https://www.tokiwamatsu.ac.jp/", g:"f"},
+  {id:"meguronichu",  name:"目黒日本大学中学校",              t:"p", line:"東急目黒線 目黒駅 徒歩5分",                 tm:"約25分", area:"目黒区",          url:"https://mejiro.ac.jp/", g:"co"},
+  {id:"seijo",        name:"成城学園中学校",                  t:"p", line:"東急東横線 渋谷→小田急 成城学園前",        tm:"約45分", area:"世田谷区",        url:"https://www.seijogakuen.ed.jp/", g:"co"},
+  {id:"aoyama",       name:"青山学院中等部",                  t:"p", line:"東急東横線 渋谷駅 徒歩10分",               tm:"約32分", area:"渋谷区",          url:"https://www.aoyama.ed.jp/", g:"co"},
+  {id:"shibuya",      name:"渋谷教育学園渋谷中学校",          t:"p", line:"JR「渋谷」徒歩7分",                        tm:"約30分", area:"渋谷区",          url:"https://www.shibumaku.jp/", g:"co"},
+  {id:"toyoeiwa",     name:"東洋英和女学院中学部",            t:"p", line:"東急目黒線 麻布十番駅 徒歩5分",            tm:"約35分", area:"港区",            url:"https://www.toyoeiwa.ac.jp/", g:"f"},
+  {id:"joshigakuin",  name:"女子学院中学校",                  t:"p", line:"JR・地下鉄「市ヶ谷」徒歩5分",              tm:"約45分", area:"千代田区",        url:"https://www.joshigakuin.ed.jp/", g:"f"},
+  {id:"yjg",          name:"横浜女学院中学校",                t:"p", line:"JR横須賀線 石川町駅 徒歩6分",             tm:"約38分", area:"横浜市中区",      url:"https://www.yjg.y-gakuin.ed.jp/", g:"f"},
+  {id:"kanto",        name:"関東学院中学校",                  t:"p", line:"JR根岸線 関内駅 徒歩10分",                 tm:"約45分", area:"横浜市中区",      url:"https://www.kanto-gakuin.ed.jp/", g:"co"},
+  {id:"nihon3",       name:"日本大学第三中学校",              t:"p", line:"JR横浜線 町田駅 バス20分",                 tm:"約55分", area:"町田市",          url:"https://jhs3.nihon-u.ac.jp/", g:"m"},
+  {id:"kanagawa",     name:"神奈川学園中学校",                t:"p", line:"東急東横線 反町駅 徒歩13分",               tm:"約45分", area:"横浜市神奈川区",  url:"https://www.kanagawa-kgs.ac.jp/", g:"f"},
+  {id:"jissen",       name:"実践女子学園中学校",              t:"p", line:"東急東横線 渋谷→井の頭線 日野駅",         tm:"約50分", area:"日野市",          url:"https://jissen.ac.jp/", g:"f"},
+  {id:"kyoritsu2",    name:"共立女子第二中学校",              t:"p", line:"JR南武線→中央線 八王子経由",              tm:"約55分", area:"八王子市",        url:"https://www.kyoritsu-wu.ac.jp/nichukou/", g:"f"},
+  {id:"gakugei_s",    name:"東京学芸大学附属世田谷中学校",    t:"n", line:"東急大井町線 尾山台駅 徒歩10分",           tm:"約32分", area:"世田谷区",        url:"https://www.u-gakugei.ac.jp/~setagaya-j/", g:"co"},
+  {id:"gakugei_k",    name:"東京学芸大学附属小金井中学校",    t:"n", line:"JR南武線→中央線 武蔵小金井駅 バス",       tm:"約50分", area:"小金井市",        url:"https://www.u-gakugei.ac.jp/~koganei-j/", g:"co"},
+  {id:"tsukuba",      name:"筑波大学附属駒場中学校",          t:"n", line:"東急東横線 渋谷→京王 駒場東大前",         tm:"約35分", area:"世田谷区",        url:"https://www.komaba-s.tsukuba.ac.jp/", g:"m"},
+  {id:"ocha",         name:"お茶の水女子大学附属中学校",      t:"n", line:"JR横須賀線→山手線→地下鉄 茗荷谷駅",      tm:"約50分", area:"文京区",          url:"https://www.fz.ocha.ac.jp/fj/", g:"f"},
+  {id:"takebaya",     name:"東京学芸大学附属竹早中学校",      t:"n", line:"JR横須賀線→山手線→地下鉄 春日駅",        tm:"約50分", area:"文京区",          url:"https://www.u-gakugei.ac.jp/~takebaya-j/", g:"co"},
+  {id:"ynu",          name:"横浜国立大学教育学部附属中学校",  t:"n", line:"JR横須賀線 保土ヶ谷駅 バス",             tm:"約50分", area:"横浜市保土ケ谷区",url:"https://www.fusyoku.ynu.ac.jp/junior/", g:"co"},
+  {id:"metro_musashi",name:"東京都立武蔵高校附属中学校",      t:"n", line:"東急東横線 渋谷→西武池袋線 新江古田",     tm:"約55分", area:"練馬区",          url:"https://www.metro.ed.jp/musashi-h/", g:"co"},
+  {id:"kawasaki_f",   name:"川崎市立川崎高校附属中学校",      t:"n", line:"JR南武線 川崎駅 徒歩8分",               tm:"約15分", area:"川崎市川崎区",    url:"https://www.kawasaki-c.ed.jp/fuzoku-j/", g:"co"},
+  {id:"kaiseijr",       name:"開成中学校",             t:"p", line:"JR「西日暮里」徒歩2分",                  tm:"約55分", area:"荒川区",          url:"https://www.kaiseigakuen.jp/", g:"m"},
+  {id:"musashi",        name:"武蔵中学校",             t:"p", line:"西武池袋線「江古田」徒歩5分",           tm:"約48分", area:"練馬区",          url:"https://www.musashi.ed.jp/", g:"m"},
+  {id:"kaijo",          name:"海城中学校",             t:"p", line:"JR「新大久保」徒歩5分",                 tm:"約33分", area:"新宿区",          url:"https://www.kaijo.ed.jp/", g:"m"},
+  {id:"sugamo",         name:"巣鴨中学校",             t:"p", line:"JR「巣鴨」徒歩5分",                    tm:"約43分", area:"豊島区",          url:"https://www.sugamo.ed.jp/", g:"m"},
+  {id:"hongo",          name:"本郷中学校",             t:"p", line:"都営三田線「春日」徒歩3分",             tm:"約41分", area:"文京区",          url:"https://www.hongo.ed.jp/", g:"m"},
+  {id:"setagaya",       name:"世田谷学園中学校",       t:"p", line:"東急田園都市線「三軒茶屋」徒歩5分",    tm:"約31分", area:"世田谷区",        url:"https://www.setagayagakuen.ac.jp/", g:"m"},
+  {id:"ohinsaku",       name:"桜蔭中学校",             t:"p", line:"JR「水道橋」徒歩5分",                  tm:"約33分", area:"文京区",          url:"https://www.oin.ed.jp/", g:"f"},
+  {id:"futaba",         name:"雙葉中学校",             t:"p", line:"JR「四ツ谷」徒歩2分",                  tm:"約45分", area:"千代田区",        url:"https://www.futaba.ed.jp/", g:"f"},
+  {id:"toyoshimaoka",   name:"豊島岡女子学園中学校",  t:"p", line:"JR「池袋」徒歩5分",                    tm:"約40分", area:"豊島区",          url:"https://www.toshimaoka.ed.jp/", g:"f"},
+  {id:"ohyuri",         name:"白百合学園中学校",       t:"p", line:"JR「市ヶ谷」徒歩10分",                 tm:"約45分", area:"千代田区",        url:"https://www.shirayuri.ed.jp/", g:"f"},
+  {id:"kissy",          name:"吉祥女子中学校",         t:"p", line:"JR「西荻窪」徒歩7分",                  tm:"約47分", area:"武蔵野市",        url:"https://www.kichijoshi.ed.jp/", g:"f"},
+  {id:"ofuyu",          name:"鷗友学園女子中学校",     t:"p", line:"小田急線「経堂」徒歩8分",               tm:"約40分", area:"世田谷区",        url:"https://www.ohyu.jp/", g:"f"},
+  {id:"ferris",         name:"フェリス女学院中学校",   t:"p", line:"JR「石川町」徒歩7分",                  tm:"約37分", area:"横浜市中区",      url:"https://www.ferris.ed.jp/", g:"f"},
+  {id:"yokohama_kyoritsu", name:"横浜共立学園中学校",  t:"p", line:"みなとみらい線「元町・中華街」徒歩8分", tm:"約46分", area:"横浜市中区",      url:"https://www.yokohama-kyoritsu.ed.jp/", g:"f"},
+  {id:"yokohama_futaba", name:"横浜雙葉中学校",        t:"p", line:"JR「石川町」徒歩10分",                 tm:"約37分", area:"横浜市中区",      url:"https://www.yokohamafutaba.ed.jp/", g:"f"},
+  {id:"mitakokusai",    name:"三田国際科学学園中学校",  t:"p", line:"東急田園都市線「用賀」徒歩5分",         tm:"約28分", area:"世田谷区",        url:"https://www.mita-is.ed.jp/", g:"co"},
+  {id:"keisen",        name:"恵泉女学園中学校",          t:"p", line:"小田急線「経堂」「千歳船橋」各徒歩12分", tm:"約44分", area:"世田谷区",   url:"https://www.keisen.jp/", g:"f"},
+  {id:"nodai1",         name:"東京農業大学第一中等部",     t:"p", line:"小田急線「千歳船橋」徒歩15分",          tm:"約51分", area:"世田谷区",   url:"https://www.nodai-1-h.ed.jp/", g:"co"},
+  {id:"meijisetagaya",  name:"明治大学付属世田谷中学校",   t:"p", line:"京王線・井の頭線「明大前」徒歩5分",     tm:"約41分", area:"世田谷区",   url:"https://meijisetagaya.nihongakuen.ed.jp/", g:"co"},
+  {id:"salesian_s",     name:"サレジアン国際学園世田谷中学校", t:"p", line:"小田急線「祖師ヶ谷大蔵」徒歩15分", tm:"約51分", area:"世田谷区",   url:"https://www.salesian-setagaya.ed.jp/", g:"co"},
+  {id:"seikogakuin",    name:"聖光学院中学校",             t:"p", line:"JR根岸線「山手」徒歩8分",               tm:"約46分", area:"横浜市中区", url:"https://www.seiko.ac.jp/", g:"m"},
+  {id:"meguro_gakuin",  name:"目黒学院中学校",             t:"p", line:"東急東横線・日比谷線「中目黒」徒歩5分", tm:"約24分", area:"目黒区",     url:"https://www.megurogakuin.ed.jp/", g:"co"},
+  {id:"nodai_setagaya", name:"東京都市大学付属中学校",     t:"p", line:"東急大井町線「尾山台」徒歩12分",        tm:"約32分", area:"世田谷区",   url:"https://www.tcu-jsh.ed.jp/", g:"m"},
+  {id:"furendogakuen", name:"普連土学園中学校",   t:"p", line:"JR「田町」徒歩8分・都営三田線「三田」徒歩7分", tm:"約22分", area:"港区",  url:"https://www.furendogakuen.ed.jp/", g:"f"},
+  {id:"seigakuin",     name:"聖学院中学校",       t:"p", line:"JR山手線「駒込」東口 徒歩5分",                 tm:"約51分", area:"北区",  url:"https://www.seigakuin.ed.jp/", g:"m"},
+];
+
+var E = [
+  {d:"2026-03-25",id:"chofu",      ty:"set", ti:"春の学校説明会",           tm:"要予約", nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-05-01",id:"azabu",       ty:"fes",ti:"麻布学園文化祭 1日目",    tm:"10:00〜15:00",nt:"✅毎年固定・確定扱い"},
+  {d:"2026-05-02",id:"azabu",       ty:"fes",ti:"麻布学園文化祭 2日目",    tm:"10:00〜15:00",nt:"✅毎年固定・確定扱い"},
+  {d:"2026-05-03",id:"azabu",       ty:"fes",ti:"麻布学園文化祭 3日目",    tm:"10:00〜15:00",nt:"✅毎年固定・確定扱い"},
+  {d:"2026-04-11",id:"hosei2",     ty:"set",ti:"学校説明会 第1回",     tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-04-18",id:"tcu",        ty:"set",ti:"学校説明会",           tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-04-25",id:"musashi",     ty:"fes",ti:"武蔵学園文化祭 1日目",    tm:"10:00〜15:00",nt:"✅毎年4月下旬固定"},
+  {d:"2026-04-26",id:"musashi",     ty:"fes",ti:"武蔵学園文化祭 2日目",    tm:"10:00〜15:00",nt:"✅毎年4月下旬固定"},
+  {d:"2026-04-25",id:"senzoku",    ty:"set",ti:"学校説明会 第1回",     tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-04-25",id:"kawasaki_f", ty:"set",ti:"学校見学・説明会",     tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-05-09",id:"chofu",      ty:"fes", ti:"体育祭（一般公開）",        tm:"要予約",      nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-05-19",id:"chofu",      ty:"set", ti:"学校説明会・授業見学",      tm:"要予約",      nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-05-24",id:"kogakuin",   ty:"set",ti:"学校説明会 第1回",     tm:"要予約",      nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-05-09",id:"seiryo",     ty:"set",ti:"学校説明会",           tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-05-23",id:"koritsu",    ty:"set",ti:"第１回学校説明会",     tm:"要予約",      nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-05-16",id:"shinajo",    ty:"set",ti:"学校見学会",           tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-05-23",id:"hosei2",     ty:"set",ti:"学校説明会 第2回",     tm:"10:00〜12:00",nt:"要予約・体験授業あり"},
+  {d:"2026-05-23",id:"koran",      ty:"set",ti:"学校説明会",           tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-05-30",id:"yjg",        ty:"set",ti:"学校説明会",           tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-05-30",id:"gakugei_s",  ty:"set",ti:"学校公開・説明会",     tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-06-13",id:"chofu",      ty:"set", ti:"学校説明会・クラブ体験",    tm:"要予約",      nt:"✅公式確定 帰国生対象個別相談も同日午後"},
+  {d:"2026-06-27",id:"chofu",      ty:"set", ti:"学校説明会・生徒キャンパスツアー", tm:"午後・要予約", nt:"✅公式確定 帰国生対象説明会も同日"},
+  {d:"2026-06-06",id:"morimura",   ty:"opn",ti:"オープンスクール",     tm:"10:00〜12:30",nt:"要予約"},
+  {d:"2026-06-06",id:"azabu",      ty:"set",ti:"学校説明会",           tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-06-13",id:"nihon_h",    ty:"set",ti:"学校説明会",           tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-06-13",id:"komaba",     ty:"set",ti:"学校説明会",           tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-06-20",id:"senzoku",    ty:"opn",ti:"オープンキャンパス 第1回",tm:"9:00〜11:30",nt:"要予約"},
+  {d:"2026-06-20",id:"hiroo",      ty:"opn",ti:"学校見学会・説明会",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-06-20",id:"tsukuba",    ty:"set",ti:"学校説明会",           tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-06-27",id:"tcu",        ty:"opn",ti:"オープンスクール",     tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-06-27",id:"shibuya",    ty:"opn",ti:"オープンスクール",     tm:"9:30〜12:00", nt:"要予約"},
+  {d:"2026-06-27",id:"kawasaki_f", ty:"opn",ti:"学校説明会・見学会",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-07-04",id:"chofu",      ty:"opn", ti:"学校説明会・授業体験",      tm:"午前・要予約", nt:"✅公式確定 帰国生対象個別相談も同日"},
+  {d:"2026-07-04",id:"toin",       ty:"opn",ti:"オープンキャンパス",   tm:"9:30〜12:00", nt:"要予約"},
+  {d:"2026-07-04",id:"toyoeiwa",   ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-07-11",id:"hosei2",     ty:"opn",ti:"オープンキャンパス",   tm:"9:30〜12:00", nt:"要予約・体験授業あり"},
+  {d:"2026-06-21",id:"kogakuin",   ty:"set",ti:"学校説明会 第2回",     tm:"要予約",      nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-07-18",id:"keio_p",     ty:"set",ti:"学校見学会",           tm:"10:00〜12:00",nt:"要予約・小4〜6対象"},
+  {d:"2026-07-18",id:"morimura",   ty:"opn",ti:"オープンスクール（夏）",tm:"9:00〜12:00",nt:"要予約"},
+  {d:"2026-07-18",id:"gakugei_s",  ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-07-18",id:"aoyama",     ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-07-25",id:"kanto",      ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-07-25",id:"joshigakuin",ty:"opn",ti:"学校見学・説明会",     tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-07-25",id:"ocha",       ty:"opn",ti:"学校説明会・公開",     tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-08-01",id:"senzoku",    ty:"opn",ti:"オープンキャンパス 第2回",tm:"9:00〜11:30",nt:"要予約"},
+  {d:"2026-08-01",id:"hiroo",      ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-08-01",id:"shibuya",    ty:"opn",ti:"オープンキャンパス",   tm:"9:30〜12:00", nt:"要予約"},
+  {d:"2026-08-24",id:"koritsu",    ty:"opn",ti:"Le Tour de Caritas",tm:"要予約",nt:"✅公式確定 受験生＝体験授業、保護者＝授業見学"},
+  {d:"2026-08-08",id:"shinajo",    ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-08-08",id:"komaba",     ty:"opn",ti:"学校見学会",           tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-08-08",id:"tsukuba",    ty:"opn",ti:"学校公開・見学会",     tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-08-22",id:"meisei",     ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-08-22",id:"seijo",      ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-08-22",id:"chuoyo",     ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-08-29",id:"yjg",        ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-08-29",id:"keio_c",     ty:"opn",ti:"学校見学会",           tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-09-05",id:"chofu",      ty:"set", ti:"土曜プログラム見学会",      tm:"午前・要予約", nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-09-26",id:"chofu",      ty:"set", ti:"学校説明会",               tm:"午後・要予約", nt:"✅公式確定 帰国生対象個別相談も同日"},
+  {d:"2026-09-05",id:"keio_p",     ty:"set",ti:"学校説明会（1日目）",  tm:"10:00〜12:00",nt:"要予約・小4〜6対象"},
+  {d:"2026-09-06",id:"keio_p",     ty:"set",ti:"学校説明会（2日目）",  tm:"10:00〜12:00",nt:"要予約・小4〜6対象"},
+  {d:"2026-09-12",id:"hosei2",     ty:"set",ti:"学校説明会 第3回",     tm:"10:00〜12:00",nt:"要予約・体験授業あり"},
+  {d:"2026-09-12",id:"gakugei_k",  ty:"opn",ti:"オープンスクール",     tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-09-12",id:"kanagawa",   ty:"set",ti:"学校説明会",           tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-09-19",id:"nihon3",     ty:"fes",ti:"桜丘祭（学園祭）",     tm:"9:00〜15:00", nt:"予約不要"},
+  {d:"2026-09-20",id:"nihon3",     ty:"fes",ti:"桜丘祭（学園祭）2日目",tm:"9:00〜15:00", nt:"予約不要"},
+  {d:"2026-09-19",id:"metro_musashi",ty:"fes",ti:"武蔵祭（学園祭）",   tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-09-20",id:"metro_musashi",ty:"fes",ti:"武蔵祭（学園祭）2日目",tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-09-26",id:"toin",       ty:"fes",ti:"桐蔭祭（学園祭）",     tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-09-26",id:"kogakuin",   ty:"fes",ti:"玉社祭（学園祭）",     tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-09-27",id:"toin",       ty:"fes",ti:"桐蔭祭（学園祭）2日目",tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-09-27",id:"kogakuin",   ty:"fes",ti:"玉社祭（学園祭）2日目",tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-03",id:"morimura",   ty:"fes",ti:"森村祭（学園祭）",     tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-04",id:"morimura",   ty:"fes",ti:"森村祭（学園祭）2日目",tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-11",id:"chofu",      ty:"fes", ti:"なでしこ祭（学園祭）1日目", tm:"全日",         nt:"✅公式確定"},
+  {d:"2026-10-12",id:"chofu",      ty:"fes", ti:"なでしこ祭（学園祭）2日目", tm:"全日",         nt:"✅公式確定"},
+  {d:"2026-10-10",id:"senzoku",    ty:"fes",ti:"洗足祭（学園祭）",     tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-11",id:"senzoku",    ty:"fes",ti:"洗足祭（学園祭）2日目",tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-10",id:"seijo",      ty:"fes",ti:"成城祭（学園祭）",     tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-11",id:"seijo",      ty:"fes",ti:"成城祭（学園祭）2日目",tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-17",id:"hosei2",     ty:"fes",ti:"二中高祭（学園祭）",   tm:"9:30〜15:30", nt:"予約不要"},
+  {d:"2026-10-18",id:"hosei2",     ty:"fes",ti:"二中高祭（学園祭）2日目",tm:"9:30〜15:30",nt:"予約不要"},
+  {d:"2026-10-17",id:"shibuya",    ty:"fes",ti:"渋渋祭（学園祭）",     tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-10-18",id:"shibuya",    ty:"fes",ti:"渋渋祭（学園祭）2日目",tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-10-24",id:"tcu",        ty:"fes",ti:"等々力祭（学園祭）",   tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-24",id:"aoyama",     ty:"fes",ti:"青学祭（学園祭）",     tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-25",id:"aoyama",     ty:"fes",ti:"青学祭（学園祭）2日目",tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-10-31",id:"meisei",     ty:"fes",ti:"白金祭（学園祭）",     tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-11-01",id:"hiroo",      ty:"fes",ti:"広尾祭（学園祭）",     tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-11-01",id:"meisei",     ty:"fes",ti:"白金祭（学園祭）2日目",tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-11-04",id:"chofu",      ty:"set", ti:"学校説明会・授業見学",      tm:"午前・要予約", nt:"✅公式確定"},
+  {d:"2026-11-07",id:"chofu",      ty:"set", ti:"土曜プログラム見学会",      tm:"午前・要予約", nt:"✅公式確定"},
+  {d:"2026-11-07",id:"kanto",      ty:"fes",ti:"関学祭（学園祭）",     tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-11-07",id:"hosei2",     ty:"set",ti:"学校説明会 第4回",     tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-11-07",id:"komaba",     ty:"fes",ti:"駒東祭（学園祭）",     tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-11-08",id:"komaba",     ty:"fes",ti:"駒東祭（学園祭）2日目",tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-11-14",id:"senzoku",    ty:"set",ti:"学校説明会",           tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-11-14",id:"shiba",      ty:"fes",ti:"芝祭（学園祭）",       tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-11-15",id:"shiba",      ty:"fes",ti:"芝祭（学園祭）2日目",  tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-11-21",id:"toin",       ty:"set",ti:"学校説明会",           tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-11-21",id:"toyoeiwa",   ty:"fes",ti:"英和祭（学園祭）",     tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-11-22",id:"toyoeiwa",   ty:"fes",ti:"英和祭（学園祭）2日目",tm:"10:00〜15:00",nt:"要事前申込"},
+  {d:"2026-10-31",id:"koritsu",    ty:"set",ti:"第３回学校説明会＋校内見学",tm:"要予約",nt:"✅公式確定 説明会後に希望者対象で校内見学・質疑応答あり"},
+  {d:"2026-11-21",id:"koritsu",    ty:"sod",   ti:"入試説明会・過去問題解説",tm:"要予約",nt:"✅公式確定 受験生＝過去問解説、保護者＝入試傾向と対策"},
+  {d:"2026-12-07",id:"koritsu",    ty:"set",ti:"カリタスDEナイト（オンライン）",tm:"夜間・要予約",nt:"✅公式確定 オンライン開催 miraicompassで予約"},
+  {d:"2026-11-28",id:"yjg",        ty:"sod",ti:"個別相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-11-28",id:"kawasaki_f", ty:"sod",ti:"入試個別相談会",       tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-11-28",id:"keio_c",     ty:"set",ti:"学校説明会",           tm:"10:00〜12:00",nt:"要予約"},
+  {d:"2026-12-05",id:"chofu",      ty:"sod", ti:"入試直前学校説明会・個別相談", tm:"午前・要予約", nt:"✅公式確定 12/9（水）夜も同内容で開催"},
+  {d:"2026-12-05",id:"nihon_h",    ty:"sod",ti:"個別相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-12-05",id:"morimura",   ty:"sod",ti:"入試相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-12-05",id:"gakugei_s",  ty:"sod",ti:"入試個別相談会",       tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-12-12",id:"hosei2",     ty:"sod",ti:"個別相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-12-12",id:"tcu",        ty:"sod",ti:"入試相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-11-01",id:"kogakuin",   ty:"set",ti:"学校説明会 第3回",     tm:"要予約",      nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-12-12",id:"koran",      ty:"sod",ti:"個別相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-12-19",id:"senzoku",    ty:"sod",ti:"個別相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-12-19",id:"kanto",      ty:"sod",ti:"個別相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-12-19",id:"shibuya",    ty:"sod",ti:"個別相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-12-19",id:"shinajo",    ty:"sod",ti:"個別相談会",           tm:"10:00〜15:00",nt:"要予約"},
+  {d:"2026-06-20",id:"keisen",       ty:"set",ti:"学校説明会",            tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-09-12",id:"keisen",       ty:"fes",ti:"恵泉デー（学園祭）",     tm:"10:00〜15:00",nt:"予約不要・例年9月"},
+  {d:"2026-11-14",id:"keisen",       ty:"set",ti:"学校説明会（秋）",        tm:"10:00〜",     nt:"要予約・例年11月"},
+  {d:"2026-06-20",id:"nodai1",       ty:"set",ti:"学校説明会",            tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-09-05",id:"nodai1",       ty:"fes",ti:"農大一中祭（学園祭）",   tm:"10:00〜15:00",nt:"予約不要・例年9月"},
+  {d:"2026-07-11",id:"meijisetagaya",ty:"opn",ti:"オープンキャンパス",    tm:"10:00〜",     nt:"要予約・2026年4月共学化"},
+  {d:"2026-10-17",id:"meijisetagaya",ty:"fes",ti:"学園祭",                 tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-07-18",id:"salesian_s",   ty:"opn",ti:"オープンキャンパス",    tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-11-07",id:"salesian_s",   ty:"fes",ti:"学園祭",                 tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-09-05",id:"meguro_gakuin",ty:"set",ti:"学校説明会",            tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-10-24",id:"meguro_gakuin",ty:"fes",ti:"学園祭",                 tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-07-04",id:"nodai_setagaya",ty:"opn",ti:"オープンキャンパス",   tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-10-31",id:"nodai_setagaya",ty:"fes",ti:"都市大付属祭（学園祭）",   tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-06-20",id:"furendogakuen",ty:"set",ti:"学校説明会",         tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-09-26",id:"furendogakuen",ty:"fes",ti:"普連土祭（学園祭）", tm:"10:00〜15:00",nt:"予約不要・例年9〜10月"},
+  {d:"2026-11-14",id:"furendogakuen",ty:"set",ti:"学校説明会（秋）",   tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-06-20",id:"seigakuin",    ty:"set",ti:"学校説明会",         tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-10-17",id:"seigakuin",    ty:"fes",ti:"聖学祭（学園祭）",   tm:"10:00〜15:00",nt:"予約不要・例年10月"},
+  {d:"2026-10-18",id:"seigakuin",    ty:"fes",ti:"聖学祭（学園祭）2日目", tm:"10:00〜15:00",nt:"予約不要"},
+  {d:"2026-11-21",id:"seigakuin",    ty:"set",ti:"学校説明会（秋）",   tm:"10:00〜",     nt:"要予約"},
+  {d:"2026-05-16",id:"setagaya",    ty:"set",ti:"親子説明会 第1回（理科特別授業）",tm:"13:30〜15:30",nt:"✅公式確定 要予約・miraicompassで予約"},
+  {d:"2026-05-30",id:"setagaya",    ty:"set",ti:"親子説明会 第2回（社会特別授業）",tm:"13:30〜15:30",nt:"✅公式確定 要予約"},
+  {d:"2026-07-25",id:"setagaya",    ty:"opn",ti:"親子説明会 第3・4回（夏期）",   tm:"10:00〜15:30",nt:"✅公式確定 要予約・7/25-26両日開催"},
+  {d:"2026-09-27",id:"setagaya",    ty:"set",ti:"6年生対象 入試説明会 第1回",     tm:"10:00〜12:00",nt:"✅公式確定 要予約・miraicompassで予約"},
+  {d:"2026-10-18",id:"setagaya",    ty:"set",ti:"6年生対象 入試説明会 第3回",     tm:"10:00〜15:30",nt:"✅公式確定 要予約（5年以下対象も同日）"},
+  {d:"2026-11-01",id:"setagaya",    ty:"set",ti:"6年生対象 入試説明会 第4回",     tm:"13:30〜15:30",nt:"✅公式確定 要予約"},
+  {d:"2026-12-13",id:"setagaya",    ty:"set",ti:"6年生対象 入試説明会 第5回",     tm:"10:00〜12:00",nt:"✅公式確定 要予約"},
+  {d:"2026-05-16",id:"hongo",       ty:"set",ti:"学校説明会 第1回",               tm:"10:30〜/14:00〜",nt:"✅公式確定 要予約・miraicompassで予約"},
+  {d:"2026-05-23",id:"hongo",       ty:"set",ti:"学校説明会 第1回（追加日程）",   tm:"10:30〜/14:00〜",nt:"✅公式確定 要予約"},
+  {d:"2026-09-05",id:"hongo",       ty:"set",ti:"学校説明会 第2回",               tm:"10:30〜/14:00〜",nt:"✅公式確定 要予約・miraicompassで予約"},
+  {d:"2026-09-12",id:"hongo",       ty:"set",ti:"学校説明会 第2回（追加日程）",   tm:"10:30〜/14:00〜",nt:"✅公式確定 要予約"},
+  {d:"2026-10-10",id:"hongo",       ty:"set",ti:"学校説明会 第2回（追加日程②）",  tm:"10:30〜/14:00〜",nt:"✅公式確定 要予約"},
+  {d:"2026-11-03",id:"hongo",       ty:"set",ti:"入試説明会（各教科傾向解説）",   tm:"9:00〜/11:30〜/15:00〜",nt:"✅公式確定 要予約・小6対象"},
+  {d:"2026-11-07",id:"hongo",       ty:"set",ti:"入試説明会",                     tm:"10:30〜/14:00〜",nt:"✅公式確定 要予約・小6対象"},
+  {d:"2026-11-14",id:"hongo",       ty:"set",ti:"入試説明会",                     tm:"10:30〜/14:00〜",nt:"✅公式確定 要予約・小6対象"},
+  {d:"2026-04-25",id:"seikogakuin",  ty:"fes",ti:"聖光祭 1日目",              tm:"9:30〜16:30", nt:"✅公式確定 在校生・教員による中学入試相談コーナーあり"},
+  {d:"2026-04-26",id:"seikogakuin",  ty:"fes",ti:"聖光祭 2日目",              tm:"9:30〜16:30", nt:"✅公式確定"},
+  {d:"2026-06-06",id:"seikogakuin",  ty:"opn",ti:"オープンキャンパス 第1回",  tm:"13:30〜",     nt:"✅公式確定 事前申込制・体験授業・ブース展示・校内見学"},
+  {d:"2026-06-13",id:"seikogakuin",  ty:"opn",ti:"オープンキャンパス 第2回",  tm:"13:30〜",     nt:"✅公式確定 事前申込制"},
+  {d:"2026-09-26",id:"seikogakuin",  ty:"set",ti:"学校説明会",               tm:"14:00〜",     nt:"✅公式確定 帰国生入試説明会も同日"},
+  {d:"2026-10-31",id:"seikogakuin",  ty:"set",ti:"学校説明会",               tm:"14:00〜",     nt:"✅公式確定"},
+  {d:"2026-06-27",id:"ferris",       ty:"opn",ti:"オープンスクール 第1回",      tm:"要予約",      nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-07-11",id:"ferris",       ty:"opn",ti:"オープンスクール 第2回",      tm:"要予約",      nt:"✅公式確定 miraicompassで予約"},
+  {d:"2026-09-26",id:"ferris",       ty:"set",ti:"保護者対象 学校説明会",       tm:"要予約",      nt:"✅公式確定"},
+  {d:"2026-11-02",id:"ferris",       ty:"fes",ti:"フェリス祭（文化祭）1日目",  tm:"要事前申込",  nt:"✅公式確定"},
+  {d:"2026-11-03",id:"ferris",       ty:"fes",ti:"フェリス祭（文化祭）2日目",  tm:"要事前申込",  nt:"✅公式確定"},
+  {d:"2026-11-07",id:"ferris",       ty:"set",ti:"保護者対象 学校説明会",       tm:"要予約",      nt:"✅公式確定"},
+  {d:"2026-05-30",id:"mitakokusai",  ty:"set",ti:"学校説明会",               tm:"要予約",      nt:"例年パターン※公式HPで要確認"},
+  {d:"2026-09-26",id:"mitakokusai",  ty:"opn",ti:"オープンスクール",          tm:"要予約",      nt:"例年パターン※公式HPで要確認"},
+  {d:"2026-10-31",id:"mitakokusai",  ty:"fes",ti:"蒼蒼祭（文化祭）",          tm:"10:00〜",     nt:"例年パターン※公式HPで要確認"},
+  {d:"2026-11-14",id:"mitakokusai",  ty:"set",ti:"入試傾向説明会",            tm:"要予約",      nt:"例年パターン※公式HPで要確認"},
+  {d:"2026-10-28",id:"ohinsaku",    ty:"set",ti:"学校説明会 第1回",               tm:"9:30〜12:00",  nt:"✅公式確定 Web申込・予約開始9/29 10時〜 小5・6年保護者対象"},
+  {d:"2026-10-31",id:"ohinsaku",    ty:"set",ti:"学校説明会 第2回",               tm:"13:30〜16:00", nt:"✅公式確定 Web申込・小5・6年対象（受験生本人も可）"},
+  {d:"2026-11-04",id:"ohinsaku",    ty:"set",ti:"学校説明会 第3回",               tm:"9:30〜12:00",  nt:"✅公式確定 Web申込・小4以下の保護者対象"},
+  {d:"2026-11-07",id:"ohinsaku",    ty:"set",ti:"学校説明会 第4回",               tm:"13:30〜16:00", nt:"✅公式確定 Web申込・小5・6年対象（受験生本人も可）"},
+  {d:"2026-10-18",id:"kaiseijr",    ty:"set",ti:"学園説明会 第1〜3回",            tm:"9:30〜/11:10〜/14:50〜", nt:"例年パターン10月開催 公式HPで要確認"},
+  {d:"2026-10-19",id:"kaiseijr",    ty:"set",ti:"学園説明会 第4〜6回",            tm:"9:30〜/11:10〜/14:50〜", nt:"例年パターン10月開催 公式HPで要確認"},
+  {d:"2026-08-22",id:"kaijo",       ty:"opn",ti:"夏のオープンキャンパス 1日目",   tm:"①9:00〜②11:00〜③13:00〜", nt:"✅公式確定 事前Web予約制（7/1 12時〜） 各500組 小4〜6対象"},
+  {d:"2026-08-23",id:"kaijo",       ty:"opn",ti:"夏のオープンキャンパス 2日目",   tm:"①9:00〜②11:00〜③13:00〜", nt:"✅公式確定 事前Web予約制 各500組 小4〜6対象"},
+  {d:"2026-10-10",id:"kaijo",       ty:"opn",ti:"ミニ・オープンキャンパス",       tm:"13:30〜/14:30〜 2部制",    nt:"✅公式確定 事前Web予約制（9/18 12時〜） 小1〜6対象"},
+  {d:"2026-09-17",id:"sugamo",      ty:"fes",ti:"巣園祭（文化祭）1日目",          tm:"9:00〜16:00",  nt:"例年パターン9月第3週 公式HPで要確認 事前予約制"},
+  {d:"2026-09-18",id:"sugamo",      ty:"fes",ti:"巣園祭（文化祭）2日目",          tm:"9:00〜16:00",  nt:"例年パターン9月第3週 公式HPで要確認 事前予約制"},
+  {d:"2026-07-19",id:"toyoshimaoka",ty:"opn",ti:"豊島岡生による体験会",           tm:"午後",         nt:"✅公式確定 在校生による学校紹介・体験プログラム 事前予約制"},
+  {d:"2026-10-31",id:"toyoshimaoka",ty:"fes",ti:"桃李祭（文化祭）1日目",          tm:"全日",         nt:"✅公式確定 予約開始10/1 19時〜"},
+  {d:"2026-11-01",id:"toyoshimaoka",ty:"fes",ti:"桃李祭（文化祭）2日目",          tm:"全日",         nt:"✅公式確定 受験生・保護者に公開"},
+  {d:"2026-06-14",id:"ohyuri",      ty:"opn",ti:"学校見学会（体験学習）",          tm:"午前・午後2回", nt:"✅公式確定 小5・6年対象 予約開始5/25〜 miraicompassで予約"},
+  // ===== 桜蔭 =====
+  {d:"2026-09-27",id:"ohinsaku",    ty:"fes",ti:"文化祭（受験生・保護者公開）1日目", tm:"9:00〜15:30 午前午後入替制", nt:"例年9月末開催 Web予約制（9月上旬受付開始）小学生＋保護者2名1組"},
+  {d:"2026-09-28",id:"ohinsaku",    ty:"fes",ti:"文化祭（受験生・保護者公開）2日目", tm:"9:00〜15:30 午前午後入替制", nt:"例年パターン 個別相談室も開設（予約不要） 公式HPで要確認"},
+  // ===== 開成 =====
+  {d:"2026-05-10",id:"kaiseijr",    ty:"fes",ti:"大運動会（棒倒し）一般観覧",         tm:"8:00〜17:00",nt:"例年5月第2日曜 2025年に一般公開再開 志望小4〜6年＋保護者ペアのみ 抽選制 miraicompassで申込"},
+  {d:"2026-09-19",id:"kaiseijr",    ty:"fes",ti:"開成祭（文化祭）1日目",              tm:"9:00〜16:00", nt:"例年9月第3土日 公式HPで要確認"},
+  {d:"2026-09-20",id:"kaiseijr",    ty:"fes",ti:"開成祭（文化祭）2日目",              tm:"9:00〜16:00", nt:"例年9月第3土日 公式HPで要確認"},
+  // ===== 海城 =====
+  {d:"2026-09-12",id:"kaijo",       ty:"fes",ti:"海城祭（文化祭）1日目",              tm:"9:00〜16:00", nt:"例年9月第2土日 一般公開・予約不要 公式HPで要確認"},
+  {d:"2026-09-13",id:"kaijo",       ty:"fes",ti:"海城祭（文化祭）2日目",              tm:"9:00〜16:00", nt:"例年パターン 公式HPで要確認"},
+  // ===== 雙葉 =====
+  {d:"2026-10-18",id:"futaba",      ty:"set",ti:"学校説明会 第1回",                   tm:"14:00〜15:30", nt:"例年10月中旬〜末 保護者のみ対象 事前予約制 公式HPで要確認"},
+  {d:"2026-10-22",id:"futaba",      ty:"set",ti:"学校説明会 第2回",                   tm:"10:00〜11:30", nt:"例年パターン 保護者のみ対象 公式HPで要確認"},
+  {d:"2026-10-25",id:"futaba",      ty:"set",ti:"学校説明会 第3回",                   tm:"14:00〜15:30", nt:"例年パターン 公式HPで要確認"},
+  // ===== 横浜雙葉 =====
+  {d:"2026-10-18",id:"yokohama_futaba",ty:"fes",ti:"雙葉祭（文化祭）1日目",           tm:"9:00〜16:00", nt:"例年10月中旬 事前予約制 受験生・保護者対象 公式HPで要確認"},
+  {d:"2026-10-19",id:"yokohama_futaba",ty:"fes",ti:"雙葉祭（文化祭）2日目",           tm:"9:00〜16:00", nt:"例年パターン 公式HPで要確認"},
+  // ===== 横浜共立 =====
+  {d:"2026-09-26",id:"yokohama_kyoritsu",ty:"fes",ti:"共立祭（文化祭）",              tm:"9:00〜15:00", nt:"例年9月末 公式HPで要確認"},
+  {d:"2026-10-24",id:"yokohama_kyoritsu",ty:"set",ti:"学校説明会",                    tm:"要予約",       nt:"例年10月開催 公式HPで要確認"},
+  // ===== 女子学院 =====
+  {d:"2026-10-12",id:"joshigakuin", ty:"fes",ti:"マグノリア祭（文化祭）1日目",         tm:"9:30〜17:00", nt:"例年10月中旬 小4〜6年＋保護者1名 抽選制 公式HPで要確認"},
+  {d:"2026-10-14",id:"joshigakuin", ty:"fes",ti:"マグノリア祭（文化祭）2日目",         tm:"9:00〜16:30", nt:"例年パターン 公式HPで要確認"},
+  {d:"2026-11-10",id:"joshigakuin", ty:"set",ti:"学校説明会",                          tm:"要予約",       nt:"例年11月上旬 保護者のみ対象 公式HPで要確認"},
+  // ===== 巣鴨 説明会 =====
+  {d:"2026-09-12",id:"sugamo",      ty:"set",ti:"学校説明会",                          tm:"要予約",       nt:"例年9月開催 公式HPで要確認 miraicompassで予約"},
+];
+
+var TC = {
+  opn:{lbl:"オープンキャンパス",cls:"t-open",em:"🏫"},
+  fes:{lbl:"学園祭",           cls:"t-fes", em:"🎉"},
+  sod:{lbl:"個別相談会",       cls:"t-sod", em:"💬"},
+  set:{lbl:"学校説明会",       cls:"t-set", em:"📋"},
+};
+var MN = {"03":"3月","04":"4月","05":"5月","06":"6月","07":"7月","08":"8月","09":"9月","10":"10月","11":"11月","12":"12月"};
+var WD = ["日","月","火","水","木","金","土"];
+var curTy = "all"; var curG = "all";
+
+function sc(id){ for(var i=0;i<S.length;i++){if(S[i].id===id)return S[i];} return {}; }
+
+function gcalURL(ev){
+  var s=sc(ev.id);
+  var d=ev.d.replace(/-/g,"");
+  var m=ev.tm.match(/(\d+):(\d+)/);
+  var sh=m?("0"+m[1]).slice(-2):"10", sm=m?m[2]:"00";
+  var eh=("0"+(parseInt(sh,10)+2)).slice(-2);
+  var desc=ev.nt+"\nアクセス: "+(s.line||"")+"\n所要時間: "+(s.tm||"")+"\n公式HP: "+(s.url||"")+"\n※日程は参考情報です。必ず各校HPでご確認ください。";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    +"&text="+encodeURIComponent("【"+TC[ev.ty].lbl+"】"+(s.name||ev.id)+" "+ev.ti)
+    +"&dates="+d+"T"+sh+sm+"00/"+d+"T"+eh+"0000"
+    +"&details="+encodeURIComponent(desc)
+    +"&location="+encodeURIComponent(s.line||"");
+}
+
+function icsEvent(ev){
+  var s=sc(ev.id);
+  var d=ev.d.replace(/-/g,"");
+  var m=ev.tm.match(/(\d+):(\d+)/);
+  var sh=m?("0"+m[1]).slice(-2):"10", sm=m?m[2]:"00";
+  var eh=("0"+(parseInt(sh,10)+2)).slice(-2);
+  var now=new Date().toISOString().replace(/[-:.]/g,"").slice(0,15)+"Z";
+  var uid=ev.d+"-"+ev.id+"-"+ev.ty+"-"+Math.random().toString(36).slice(2,6)+"@ch2026";
+  return [
+    "BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+now,
+    "DTSTART;TZID=Asia/Tokyo:"+d+"T"+sh+sm+"00",
+    "DTEND;TZID=Asia/Tokyo:"+d+"T"+eh+"0000",
+    "SUMMARY:【"+TC[ev.ty].lbl+"】"+(s.name||ev.id)+" "+ev.ti,
+    "DESCRIPTION:"+ev.nt+"\\nアクセス: "+(s.line||"")+"\\n所要時間: "+(s.tm||"")+"\\n公式HP: "+(s.url||"")+"\\n※参考情報。必ず各校HPで確認ください。",
+    "LOCATION:"+(s.line||""),
+    "END:VEVENT"
+  ].join("\r\n");
+}
+
+function dlICS(list,fname){
+  var lines=[
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//中学受験イベント2026//JP",
+    "CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "X-WR-CALNAME:中学受験イベント2026","X-WR-TIMEZONE:Asia/Tokyo",
+    "BEGIN:VTIMEZONE","TZID:Asia/Tokyo",
+    "BEGIN:STANDARD","TZOFFSETFROM:+0900","TZOFFSETTO:+0900","TZNAME:JST","DTSTART:19700101T000000","END:STANDARD",
+    "END:VTIMEZONE"
+  ];
+  for(var i=0;i<list.length;i++) lines.push(icsEvent(list[i]));
+  lines.push("END:VCALENDAR");
+  var blob=new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=fname;a.click();
+  URL.revokeObjectURL(url);
+}
+
+function dlAll(){
+  var f=E.filter(function(e){
+    var tyOk=(curTy==="all"||e.ty===curTy);
+    var s2=sc(e.id); var g=s2.g||"co";
+    var gOk=(curG==="all"||(curG==="f"&&g!=="m")||(curG==="m"&&g!=="f"));
+    return tyOk&&gOk;
+  });
+  dlICS(f,"chugaku_events_2026.ics");
+}
+
+function dlOne(idx){
+  var ev=E[idx];
+  var s=sc(ev.id);
+  dlICS([ev],ev.d+"_"+(s.name||ev.id).replace(/\s/g,"")+".ics");
+}
+
+function render(){
+  var list=document.getElementById("ev-list");
+  var emp=document.getElementById("empty");
+  list.innerHTML="";
+  var f=E.filter(function(e){
+    var tyOk=(curTy==="all"||e.ty===curTy);
+    var s2=sc(e.id); var g=s2.g||"co";
+    var gOk=(curG==="all"||(curG==="f"&&g!=="m")||(curG==="m"&&g!=="f"));
+    return tyOk&&gOk;
+  });
+  if(!f.length){emp.className="empty on";return;}
+  emp.className="empty";
+  var byM={};
+  for(var i=0;i<f.length;i++){
+    var mk=f[i].d.slice(0,7);
+    if(!byM[mk]) byM[mk]=[];
+    byM[mk].push({ev:f[i],idx:E.indexOf(f[i])});
+  }
+  var keys=Object.keys(byM).sort();
+  for(var ki=0;ki<keys.length;ki++){
+    var month=keys[ki];
+    var mk=month.slice(5,7);
+    var mh=document.createElement("div");
+    mh.className="mh";
+    mh.textContent=(MN[mk]||month)+" "+(mk==="03"?"March":mk==="04"?"April":mk==="05"?"May":mk==="06"?"June":mk==="07"?"July":mk==="08"?"August":mk==="09"?"September":mk==="10"?"October":mk==="11"?"November":"December");
+    list.appendChild(mh);
+    var items=byM[month];
+    for(var ii=0;ii<items.length;ii++){
+      var ev=items[ii].ev;
+      var evIdx=items[ii].idx;
+      var s=sc(ev.id);
+      var dt=new Date(ev.d+"T09:00:00");
+      var day=dt.getDate();
+      var wd=WD[dt.getDay()];
+      var wdc=dt.getDay()===6?"sat":dt.getDay()===0?"sun":"wk";
+      var tc=TC[ev.ty];
+      var isN=s.t==="n";
+      var g=s.g||"co";
+      var gLabel=g==="f"?"👧 女子校":g==="m"?"👦 男子校":"👫 共学";
+      var gCls=g==="f"?"g-f":g==="m"?"g-m":"g-co";
+      var isConfirmed=ev.nt&&ev.nt.indexOf("✅")===0;
+      var cfBadge=isConfirmed?'<span class="cf-badge">✅ 公式確定</span>':'';
+      var ntText=isConfirmed?ev.nt.replace(/^✅[^\s]*\s*/,""):ev.nt;
+      var card=document.createElement("div");
+      card.className="ev";
+      card.innerHTML=
+        '<div class="db"><div class="db-day">'+day+'</div><div class="db-wd '+wdc+'">'+wd+'</div></div>'+
+        '<div class="eb">'+
+          '<div class="em">'+
+            '<span class="tag '+tc.cls+'">'+tc.em+' '+tc.lbl+'</span>'+
+            '<span class="tag '+(isN?"t-nat":"t-prv")+'">'+(isN?"国立等":"私立")+'</span>'+
+            '<span class="g-badge '+gCls+'">'+gLabel+'</span>'+
+            cfBadge+
+          '</div>'+
+          '<div class="sname">'+(s.name||ev.id)+'</div>'+
+          '<div class="edt"><b>'+ev.tm+'</b>　'+ev.ti+'<br><span style="font-size:11px;color:#bbb;">'+ntText+'</span></div>'+
+          '<div class="ac">🚃 '+(s.line||"")+'　／　'+(s.tm||"")+'</div>'+
+          '<div class="ea">'+
+            '<a class="abtn abtn-g" href="'+gcalURL(ev)+'" target="_blank" rel="noopener">📅 Googleカレンダー</a>'+
+            '<button class="abtn abtn-i" onclick="dlOne('+evIdx+')">⬇ .ics</button>'+
+          '</div>'+
+        '</div>';
+      list.appendChild(card);
+    }
+  }
+}
+
+function renderSchools(){
+  var c=document.getElementById("sc-list");
+  var prv=S.filter(function(s){return s.t==="p";});
+  var nat=S.filter(function(s){return s.t==="n";});
+  var html="";
+  html+='<div class="mh" style="margin-top:6px;">私立中学校（'+prv.length+'校）</div><div class="scl">';
+  for(var i=0;i<prv.length;i++){
+    var s=prv[i];
+    var sg=s.g||'co';var slbl=sg==='f'?'👧 女子':sg==='m'?'👦 男子':'👫 共学';var scls=sg==='f'?'g-f':sg==='m'?'g-m':'g-co';
+html+='<div class="sc"><div class="sc-h"><span class="sbadge sb-p">私立</span><span class="g-badge '+scls+'">'+slbl+'</span><div class="sc-name"><a href="'+s.url+'" target="_blank" rel="noopener">'+s.name+' ↗</a></div></div><div class="sc-m"><span class="ltag">🚃 '+s.line+'</span><span class="ttag">⏱ '+s.tm+'</span><br><span style="color:#bbb;">'+s.area+'</span></div></div>';
+  }
+  html+='</div><div class="mh" style="margin-top:16px;">国立・都立・市立中学校（'+nat.length+'校）</div><div class="scl">';
+  for(var j=0;j<nat.length;j++){
+    var n=nat[j];
+    html+='<div class="sc"><div class="sc-h"><span class="sbadge sb-n">国立等</span><div class="sc-name"><a href="'+n.url+'" target="_blank" rel="noopener">'+n.name+' ↗</a></div></div><div class="sc-m"><span class="ltag">🚃 '+n.line+'</span><span class="ttag">⏱ '+n.tm+'</span><br><span style="color:#bbb;">'+n.area+'</span></div></div>';
+  }
+  html+='</div>';
+  c.innerHTML=html;
+}
+
+function filtTy(type,btn){
+  curTy=type;
+  var btns=document.querySelectorAll("#fbar .fbtn");
+  for(var i=0;i<btns.length;i++) btns[i].className="fbtn";
+  btn.className="fbtn on";
+  render();
+}
+function filtG(gender,btn){
+  curG=gender;
+  var btns=document.querySelectorAll(".fbar2 .fbtn");
+  for(var i=0;i<btns.length;i++) btns[i].className=btns[i].className.replace(/ on/g,"");
+  btn.className+=" on";
+  render();
+}
+function showTab(tab,btn){
+  var tabs=document.querySelectorAll(".tab-btn");
+  for(var i=0;i<tabs.length;i++) tabs[i].className="tab-btn";
+  btn.className="tab-btn on";
+  document.getElementById("v-cal").className=  tab==="cal"  ?"":"hidden";
+  document.getElementById("v-sch").className=  tab==="sch"  ?"":"hidden";
+  document.getElementById("v-gd").className=   tab==="gd"   ?"":"hidden";
+  document.getElementById("v-fair").className= tab==="fair" ?"":"hidden";
+  document.getElementById("v-srch").className= tab==="srch" ?"":"hidden";
+  document.getElementById("fbar").style.display=   tab==="cal"  ?"flex":"none";
+  document.getElementById("fbar2").style.display=  tab==="cal"  ?"flex":"none";
+  document.getElementById("fair-fbar").style.display= tab==="fair"?"flex":"none";
+  if(tab==="fair") renderFairs();
+}
+
+function showM(id,btn){
+  var tabs=document.querySelectorAll(".mt");
+  for(var i=0;i<tabs.length;i++) tabs[i].className="mt";
+  btn.className="mt on";
+  document.getElementById("m-ical").className= id==="ical"?"mc on":"mc";
+  document.getElementById("m-gcal").className= id==="gcal"?"mc on":"mc";
+}
+
+
+// ===== 合同説明会データ =====
+var FAIRS = [
+  // ─── 3月 ────────────────────────────────
+  {
+    d:"2026-03-22",
+    title:"よみうりGENKIフェスタ2026",
+    venue:"東京国際フォーラム（ホールE・G701・G602）",
+    area:"tokyo", loc:"東京都千代田区丸の内3-5-1",
+    time:"10:00〜16:00（最終入場15:00）",
+    host:"読売新聞東京本社",
+    note:"入場無料・完全予約制（抽選） 約200校参加",
+    url:"https://yab.yomiuri.co.jp/adv/genki/index.html",
+    schools:"麻布・武蔵・本郷・恵泉女学園・明治学院・洗足学園・フェリス女学院・攻玉社・東洋英和・横浜女学院・聖光学院 など約200校"
+  },
+  // ─── 4月 ────────────────────────────────
+  {
+    d:"2026-04-12",
+    title:"みらい子ども進学フェア2026【池袋会場】",
+    venue:"立教大学池袋キャンパス 5号館",
+    area:"tokyo", loc:"東京都豊島区西池袋3-34-1",
+    time:"10:00〜15:30",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着） 予約開始3/12〜",
+    url:"https://shingakufair-mirai.com/ikebukuro/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-04-19",
+    title:"みらい子ども進学フェア2026【御茶ノ水会場】",
+    venue:"TKPガーデンシティ御茶ノ水",
+    area:"tokyo", loc:"東京都千代田区神田駿河台3-11-1 三井住友海上駿河台新館3F",
+    time:"10:00〜16:00（中学のみ）",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着） 予約開始3/19〜",
+    url:"https://shingakufair-mirai.com/ochanomizu/",
+    schools:"首都圏私立中学多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-04-19",
+    title:"夢限大 私立中学合同相談会",
+    venue:"立正大学 品川キャンパス 9号館",
+    area:"tokyo", loc:"東京都品川区大崎4-2-16",
+    time:"10:00〜16:00（予約不要）",
+    host:"夢限大実行委員会",
+    note:"入場無料・事前予約不要",
+    url:"https://mugendai-shigaku.com/",
+    schools:"東京都市大学付属・攻玉社・世田谷学園・本郷・芝・広尾学園 など"
+  },
+  {
+    d:"2026-04-25",
+    title:"子どもまなびフェスタ2026 in 渋谷",
+    venue:"ベルサール渋谷ガーデン",
+    area:"tokyo", loc:"東京都渋谷区南平台町16-17 住友不動産渋谷ガーデンタワー",
+    time:"10:00〜15:00（3部制）",
+    host:"進学相談.com",
+    note:"入場無料・完全予約制 予約開始3/25〜",
+    url:"https://shingaku-soudan.com/shgk-events/kodomomanabi2026/",
+    schools:"カリタス女子・洗足学園・関東学院・鷗友学園女子・攻玉社 など首都圏多数"
+  },
+  {
+    d:"2026-04-26",
+    title:"私立中学入試 春一番！合同相談会",
+    venue:"ホテルエミシア東京立川",
+    area:"kanto", loc:"東京都立川市泉町935-1",
+    time:"10:00〜15:00",
+    host:"春一番！実行委員会",
+    note:"入場無料・事前予約制 約25校参加",
+    url:"https://gakuran.jp/schedule/r04/220522pa.html",
+    schools:"首都圏私立中学約25校参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-04-29",
+    title:"神奈川全私学中高展（第21回 神奈川私立中学展）",
+    venue:"パシフィコ横浜 展示ホールC・D",
+    area:"kanagawa", loc:"神奈川県横浜市西区みなとみらい1-1-1",
+    time:"10:00〜15:30",
+    host:"神奈川県私立中学高等学校協会",
+    note:"入場無料・事前予約制（miraicompass） 申込4/1〜 神奈川全57校参加",
+    url:"https://phsk.or.jp/consultation/",
+    schools:"聖光学院・栄光学園・慶應義塾普通部・浅野（男子9校）、洗足学園・フェリス女学院・横浜雙葉（女子18校）、慶應義塾湘南藤沢（共学30校）など全57校"
+  },
+  {
+    d:"2026-04-29",
+    title:"みらい子ども進学フェア2026【錦糸町会場】",
+    venue:"すみだ産業会館",
+    area:"tokyo", loc:"東京都墨田区江東橋3-9-10 丸井錦糸町店8階",
+    time:"10:30〜16:00",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着） 予約開始3/29〜",
+    url:"https://shingakufair-mirai.com/kinshicho-1st/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-04-29",
+    title:"女子校アンサンブル私立中学・合同説明会",
+    venue:"山脇学園中学校",
+    area:"tokyo", loc:"東京都港区赤坂4-10-36",
+    time:"10:00〜16:00",
+    host:"女子校アンサンブル実行委員会",
+    note:"入場無料・予約制",
+    url:"https://gakuran.jp/schedule/r04/220429.html",
+    schools:"女子校中心の合同説明会（参加校は公式サイトで確認）"
+  },
+  // ─── 5月 ────────────────────────────────
+  {
+    d:"2026-05-06",
+    title:"子どもまなびフェスタ2026 in 武蔵小杉",
+    venue:"川崎市コンベンションホール",
+    area:"kanagawa", loc:"神奈川県川崎市中原区小杉町2-276-1 パークシティ武蔵小杉ザガーデンタワーズイースト2F",
+    time:"10:00〜16:00（2部制）",
+    host:"進学相談.com",
+    note:"入場無料・完全予約制 予約開始4/6〜 武蔵小杉駅北口徒歩4分",
+    url:"https://shingaku-soudan.com/shgk-events/%E5%AD%90%E3%81%A9%E3%82%82%E3%81%BE%E3%81%AA%E3%81%B3%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF2026in%E6%AD%A6%E8%94%B5%E5%B0%8F%E6%9D%89/",
+    schools:"カリタス女子・洗足学園・関東学院・鷗友学園女子・攻玉社・東洋英和・桐蔭学園・明治学院・神奈川学園・公文国際学園 など首都圏多数"
+  },
+  {
+    d:"2026-05-10",
+    title:"世田谷・町田 中学校・高等学校 私立学校展",
+    venue:"昭和女子大学キャンパス内",
+    area:"tokyo", loc:"東京都世田谷区太子堂1-7-57",
+    time:"10:00〜16:00",
+    host:"世田谷・町田 私立学校展実行委員会",
+    note:"入場無料・予約制",
+    url:"https://gakuran.jp/schedule/r04/220710tk.html",
+    schools:"東京都市大学付属・成城学園・明治大学付属世田谷・サレジアン国際 など世田谷・町田エリア校"
+  },
+  {
+    d:"2026-05-10",
+    title:"私立中学校合同相談会 in 新百合ヶ丘",
+    venue:"ホテルモリノ新百合ヶ丘",
+    area:"kanagawa", loc:"神奈川県川崎市麻生区万福寺1-2-3",
+    time:"10:00〜16:00",
+    host:"ミスモ進学相談会",
+    note:"入場無料・予約制 第11回開催",
+    url:"https://gakuran.jp/schedule/r04/220508_shi.html",
+    schools:"神奈川・東京の私立中学多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-05-16",
+    title:"みらい子ども進学フェア2026【横浜会場】（中学）",
+    venue:"新都市ホール（横浜新都市ビル9F）",
+    area:"kanagawa", loc:"神奈川県横浜市西区高島2-18-1 横浜新都市ビル9F",
+    time:"10:20〜16:00（中学のみ）",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着） 予約開始4/16〜",
+    url:"https://shingakufair-mirai.com/yokohama/",
+    schools:"神奈川・東京の私立中学多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-05-17",
+    title:"Discover私立一貫教育2026 東京私立中学合同相談会",
+    venue:"東京国際フォーラム 地下2階ホールE",
+    area:"tokyo", loc:"東京都千代田区丸の内3-5-1",
+    time:"10:00〜17:30",
+    host:"一般財団法人東京私立中学高等学校協会・朝日新聞社",
+    note:"入場無料・事前予約制（先着） 申込開始4/17 15:00〜 都内私立中学171校参加",
+    url:"https://www.tokyoshigaku.com/news/2026/005112.html",
+    schools:"麻布・武蔵・開成・本郷・芝・攻玉社・世田谷学園・広尾学園・渋谷教育学園渋谷・成城学園・青山学院・東洋英和・女子学院・豊島岡女子・三田国際科学学園・東京都市大学付属 など都内私立171校"
+  },
+  {
+    d:"2026-05-23",
+    title:"みらい子ども進学フェア2026【海老名会場】",
+    venue:"海老名市文化会館",
+    area:"kanagawa", loc:"神奈川県海老名市めぐみ町6-1",
+    time:"10:00〜15:00",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着） 予約開始4/23〜",
+    url:"https://shingakufair-mirai.com/ebina/",
+    schools:"神奈川・東京の私立中学多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-05-24",
+    title:"みらい子ども進学フェア2026【川崎会場】",
+    venue:"川崎フロンティアビル",
+    area:"kanagawa", loc:"神奈川県川崎市川崎区駅前本町11-2",
+    time:"10:00〜16:00",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着） 予約開始4/24〜 川崎駅近く",
+    url:"https://shingakufair-mirai.com/kawasaki/",
+    schools:"神奈川・東京の私立中学多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-05-31",
+    title:"みらい子ども進学フェア2026【渋谷会場】",
+    venue:"ベルサール渋谷ガーデン",
+    area:"tokyo", loc:"東京都渋谷区南平台町16-17",
+    time:"10:00〜16:00",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着）",
+    url:"https://shingakufair-mirai.com/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  // ─── 6月 ────────────────────────────────
+  {
+    d:"2026-06-21",
+    title:"みらい子ども進学フェア2026【品川会場】",
+    venue:"品川インターシティホール",
+    area:"tokyo", loc:"東京都港区港南2-15-4",
+    time:"10:00〜16:00",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着）",
+    url:"https://shingakufair-mirai.com/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  // ─── 7月 ────────────────────────────────
+  {
+    d:"2026-07-05",
+    title:"みらい子ども進学フェア2026【府中会場】",
+    venue:"ルミエール府中",
+    area:"tokyo", loc:"東京都府中市府中町2-24",
+    time:"10:00〜15:30",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着）",
+    url:"https://shingakufair-mirai.com/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-07-12",
+    title:"みらい子ども進学フェア2026【市川会場】",
+    venue:"市川市文化会館",
+    area:"kanto", loc:"千葉県市川市大和田1-1-5",
+    time:"10:00〜15:30",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着）",
+    url:"https://shingakufair-mirai.com/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-07-19",
+    title:"みらい子ども進学フェア2026【中野会場】",
+    venue:"中野セントラルパークカンファレンス",
+    area:"tokyo", loc:"東京都中野区中野4-10-2",
+    time:"10:00〜15:30",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着）",
+    url:"https://shingakufair-mirai.com/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  // ─── 8月 ────────────────────────────────
+  {
+    d:"2026-08-02",
+    title:"みらい子ども進学フェア2026【八王子会場】",
+    venue:"東京たま未来メッセ",
+    area:"tokyo", loc:"東京都八王子市石川町2534-1",
+    time:"10:00〜15:30",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着）",
+    url:"https://shingakufair-mirai.com/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-08-29",
+    title:"東京都私立学校展（1日目）",
+    venue:"東京国際フォーラム ホールE",
+    area:"tokyo", loc:"東京都千代田区丸の内3-5-1",
+    time:"10:00〜16:00",
+    host:"東京都私立中学高等学校協会",
+    note:"入場無料・予約制 都内私立中高多数参加",
+    url:"https://jh.school-fair.jp/",
+    schools:"都内私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-08-30",
+    title:"東京都私立学校展（2日目）",
+    venue:"東京国際フォーラム ホールE",
+    area:"tokyo", loc:"東京都千代田区丸の内3-5-1",
+    time:"10:00〜16:00",
+    host:"東京都私立中学高等学校協会",
+    note:"入場無料・予約制",
+    url:"https://jh.school-fair.jp/",
+    schools:"都内私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+  {
+    d:"2026-08-09",
+    title:"みらい子ども進学フェア2026【所沢会場】",
+    venue:"所沢市民文化センター ミューズ",
+    area:"kanto", loc:"埼玉県所沢市並木1-9-1",
+    time:"10:00〜15:30",
+    host:"一般社団法人未来教育総合研究所",
+    note:"入場無料・完全予約制（先着）",
+    url:"https://shingakufair-mirai.com/tokorozawa/",
+    schools:"首都圏私立中学・高校多数参加（参加校は公式サイトで確認）"
+  },
+];
+
+var curFairArea = "all";
+
+// ===== 合同説明会カレンダー用ユーティリティ =====
+function fairTimes(f){
+  // 開始時刻を time フィールドから抽出
+  var m = f.time.match(/(\d+):(\d+)/);
+  var sh = m ? ("0"+m[1]).slice(-2) : "10";
+  var sm = m ? m[2] : "00";
+  // 終了時刻：2つ目の時刻があればそれを使用、なければ開始+3時間
+  var m2 = f.time.match(/〜\s*(\d+):(\d+)/);
+  var eh, em2;
+  if(m2){ eh=("0"+m2[1]).slice(-2); em2=m2[2]; }
+  else { eh=("0"+(parseInt(sh,10)+3)).slice(-2); em2="00"; }
+  return {sh:sh,sm:sm,eh:eh,em:em2};
+}
+
+function gcalURL_fair(f, fi){
+  var t = fairTimes(f);
+  var d = f.d.replace(/-/g,"");
+  var desc = "【合同説明会】"+f.title
+    +"\n📍 会場: "+f.venue
+    +"\n📍 住所: "+f.loc
+    +"\n⏰ 時間: "+f.time
+    +"\n🏢 主催: "+f.host
+    +"\n💡 "+f.note
+    +"\n🏫 参加校: "+f.schools
+    +"\n\n🔗 詳細: "+f.url
+    +"\n\n※最新情報は公式サイトでご確認ください。";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    +"&text="+encodeURIComponent("【合同説明会】"+f.title)
+    +"&dates="+d+"T"+t.sh+t.sm+"00/"+d+"T"+t.eh+t.em+"00"
+    +"&details="+encodeURIComponent(desc)
+    +"&location="+encodeURIComponent(f.venue+" "+f.loc);
+}
+
+function icsEvent_fair(f){
+  var t = fairTimes(f);
+  var d = f.d.replace(/-/g,"");
+  var now = new Date().toISOString().replace(/[-:.]/g,"").slice(0,15)+"Z";
+  var uid = f.d+"-fair-"+f.title.slice(0,8).replace(/\s/g,"")+"-"+Math.random().toString(36).slice(2,6)+"@ch2026";
+  var desc = "【合同説明会】"+f.title
+    +"\\n📍 会場: "+f.venue
+    +"\\n住所: "+f.loc
+    +"\\n⏰ 時間: "+f.time
+    +"\\n🏢 主催: "+f.host
+    +"\\n💡 "+f.note
+    +"\\n🏫 参加校: "+f.schools
+    +"\\n\\n詳細: "+f.url
+    +"\\n※最新情報は公式サイトでご確認ください。";
+  return [
+    "BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+now,
+    "DTSTART;TZID=Asia/Tokyo:"+d+"T"+t.sh+t.sm+"00",
+    "DTEND;TZID=Asia/Tokyo:"+d+"T"+t.eh+t.em+"00",
+    "SUMMARY:【合同説明会】"+f.title,
+    "DESCRIPTION:"+desc,
+    "LOCATION:"+f.venue+" "+f.loc,
+    "END:VEVENT"
+  ].join("\r\n");
+}
+
+function dlFairICS(fi){
+  var f = FAIRS[fi];
+  var lines = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//中学受験合同説明会2026//JP",
+    "CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "X-WR-CALNAME:中学受験合同説明会2026","X-WR-TIMEZONE:Asia/Tokyo",
+    "BEGIN:VTIMEZONE","TZID:Asia/Tokyo",
+    "BEGIN:STANDARD","TZOFFSETFROM:+0900","TZOFFSETTO:+0900","TZNAME:JST","DTSTART:19700101T000000","END:STANDARD",
+    "END:VTIMEZONE",
+    icsEvent_fair(f),
+    "END:VCALENDAR"
+  ];
+  var blob = new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href=url; a.download=f.d+"_"+f.title.replace(/[\/\s【】]/g,"").slice(0,20)+".ics"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function dlAllFairICS(){
+  var filtered = FAIRS.filter(function(f){ return curFairArea==="all"||f.area===curFairArea; });
+  var lines = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//中学受験合同説明会2026//JP",
+    "CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "X-WR-CALNAME:中学受験合同説明会2026","X-WR-TIMEZONE:Asia/Tokyo",
+    "BEGIN:VTIMEZONE","TZID:Asia/Tokyo",
+    "BEGIN:STANDARD","TZOFFSETFROM:+0900","TZOFFSETTO:+0900","TZNAME:JST","DTSTART:19700101T000000","END:STANDARD",
+    "END:VTIMEZONE"
+  ];
+  for(var i=0;i<filtered.length;i++) lines.push(icsEvent_fair(filtered[i]));
+  lines.push("END:VCALENDAR");
+  var blob = new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href=url; a.download="godo_setsumeikai_2026.ics"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function filtFair(area, btn){
+  curFairArea = area;
+  var btns = document.querySelectorAll(".fair-filter .fbtn");
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove("on");
+  btn.classList.add("on");
+  renderFairs();
+}
+
+function renderFairs(){
+  var list = document.getElementById("fair-list");
+  var filtered = FAIRS.filter(function(f){
+    return curFairArea === "all" || f.area === curFairArea;
+  });
+  if(!filtered.length){ list.innerHTML='<p style="padding:20px;color:#888;">該当する合同説明会がありません</p>'; return; }
+
+  // 全件一括ダウンロードボタン
+  var totalHtml = '<div style="padding:8px 4px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
+    +'<span style="font-size:11px;color:#6b21a8;font-weight:700;">📥 表示中 '+filtered.length+' 件を一括登録：</span>'
+    +'<button onclick="dlAllFairICS()" style="background:#7c3aed;color:#fff;border:none;border-radius:20px;padding:5px 14px;font-size:11px;cursor:pointer;font-weight:700;">📱 .ics一括DL（iPhone等）</button>'
+    +'</div>';
+
+  // 月ごとにグループ化
+  var byM = {};
+  for(var i=0;i<filtered.length;i++){
+    var mk = filtered[i].d.slice(0,7);
+    if(!byM[mk]) byM[mk] = [];
+    byM[mk].push({f:filtered[i], gi:FAIRS.indexOf(filtered[i])});
+  }
+  var months = Object.keys(byM).sort();
+  var html = totalHtml;
+  var areaLabel = {
+    kanagawa:'<span class="fair-badge fb-kanagawa">神奈川</span>',
+    tokyo:   '<span class="fair-badge fb-tokyo">東京</span>',
+    kanto:   '<span class="fair-badge fb-kanto">首都圏</span>'
+  };
+
+  for(var mi=0;mi<months.length;mi++){
+    var mk2 = months[mi];
+    var mn = MN[mk2.slice(5,7)] || mk2.slice(5,7)+"月";
+    html += '<div class="fair-month">─── '+mn+' ───</div>';
+    var fairs = byM[mk2];
+    for(var fi2=0;fi2<fairs.length;fi2++){
+      var f = fairs[fi2].f;
+      var gi = fairs[fi2].gi;
+      var d = new Date(f.d);
+      var wd = WD[d.getDay()];
+      var dateStr = parseInt(f.d.slice(5,7),10)+"月"+parseInt(f.d.slice(8,10),10)+"日（"+wd+"）";
+      var cat = "cat-"+(f.area||"kanto");
+      var al = areaLabel[f.area]||'';
+      html += '<div class="fair-card '+cat+'">';
+      html += '<div class="fair-title">'+f.title+'</div>';
+      html += '<div class="fair-meta">';
+      html += al;
+      html += '📅 '+dateStr+'　⏰ '+f.time+'<br>';
+      html += '📍 '+f.venue+'<br>';
+      html += '🏢 主催：'+f.host+'<br>';
+      html += '💡 '+f.note;
+      html += '</div>';
+      html += '<div class="fair-schools">🏫 参加校：'+f.schools+'</div>';
+      // カレンダーボタン行
+      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;">';
+      html += '<button onclick="dlFairICS('+gi+')" style="background:#7c3aed;color:#fff;border:none;border-radius:16px;padding:4px 12px;font-size:11px;cursor:pointer;font-weight:700;white-space:nowrap;">📱 .ics (iPhone)</button>';
+      html += '<a href="'+gcalURL_fair(f,gi)+'" target="_blank" style="background:#1a73e8;color:#fff;border-radius:16px;padding:4px 12px;font-size:11px;text-decoration:none;font-weight:700;white-space:nowrap;">🗓 Googleカレンダー</a>';
+      html += '<a class="fair-link" href="'+f.url+'" target="_blank" rel="noopener" style="margin:0;">▶ 公式サイト ↗</a>';
+      html += '</div>';
+      html += '</div>';
+    }
+  }
+  list.innerHTML = html;
+}
+
+
+// ===== 駅検索機能 =====
+var srchResults = [];  // {school, minutes} の配列
+
+function setStation(name){
+  document.getElementById('station-input').value = name;
+  document.getElementById('station-input').focus();
+}
+
+async function doStationSearch(){
+  var station = document.getElementById('station-input').value.trim();
+  var limit   = parseInt(document.getElementById('time-limit').value, 10);
+  if(!station){ showSearchError('駅名を入力してください'); return; }
+
+  var btn = document.getElementById('search-btn');
+  var loading = document.getElementById('search-loading');
+  var errEl   = document.getElementById('search-error');
+  var resultEl= document.getElementById('search-results');
+
+  btn.disabled = true;
+  loading.className = 'search-loading on';
+  errEl.className   = 'search-error';
+  resultEl.innerHTML = '';
+
+  // 学校情報リストをプロンプト用に整形
+  var schoolList = S.map(function(s){
+    return s.id + '|' + s.name + '|' + s.line;
+  }).join('\n');
+
+  var prompt = '首都圏の電車路線の専門家として、以下の各学校への所要時間を計算してください。\n'
+    + '【出発駅】' + station + '駅\n'
+    + '【条件】乗り換え時間込み、電車のみ（徒歩含まず）、通常時間帯の平均所要時間\n'
+    + '【出力形式】1行に1校、"学校ID:分数" 形式のみ（説明不要）\n'
+    + '例：hosei2:15\n\n'
+    + '【学校リスト（ID|校名|最寄駅・路線）】\n' + schoolList + '\n\n'
+    + '注意：駅が実在しない場合は1行目に "ERROR:駅が見つかりません" と出力してください。'
+    + '各校の最寄駅まで' + station + '駅から電車で何分かかるか整数で答えてください。'
+    + 'バス・徒歩時間は含めず電車の乗車時間と乗り換え待ち時間のみで計算してください。';
+
+  try {
+    var resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    var data = await resp.json();
+    var text = (data.content || []).map(function(c){ return c.text||''; }).join('');
+
+    if(text.indexOf('ERROR:') === 0){
+      showSearchError(text.replace('ERROR:','').trim() + ' — 駅名を確認してください');
+      btn.disabled = false; loading.className = 'search-loading'; return;
+    }
+
+    // パース: "id:分数" の行を抽出
+    var timeMap = {};
+    text.split('\n').forEach(function(line){
+      var m = line.match(/^([a-z0-9_]+):(\d+)/);
+      if(m) timeMap[m[1]] = parseInt(m[2],10);
+    });
+
+    // 閾値以内の学校を抽出（徒歩含む目安として+10分を自動加算）
+    srchResults = [];
+    S.forEach(function(s){
+      var trainMin = timeMap[s.id];
+      if(trainMin === undefined) return;
+      // 最寄駅徒歩時間を抽出して合算
+      var walkM = s.line.match(/徒歩(\d+)分/);
+      var walk = walkM ? parseInt(walkM[1],10) : 8; // 不明は8分
+      var total = trainMin + walk;
+      if(total <= limit){
+        srchResults.push({ s: s, minutes: total, train: trainMin, walk: walk });
+      }
+    });
+
+    srchResults.sort(function(a,b){ return a.minutes - b.minutes; });
+    renderSearchResults(station, limit);
+  } catch(e){
+    showSearchError('通信エラーが発生しました: ' + e.message);
+  }
+  btn.disabled = false;
+  loading.className = 'search-loading';
+}
+
+function showSearchError(msg){
+  var el = document.getElementById('search-error');
+  el.textContent = '⚠️ ' + msg;
+  el.className = 'search-error on';
+  document.getElementById('search-loading').className = 'search-loading';
+  document.getElementById('search-btn').disabled = false;
+}
+
+function renderSearchResults(station, limit){
+  var el = document.getElementById('search-results');
+  if(!srchResults.length){
+    el.innerHTML = '<div class="search-empty">😔 ' + station + '駅から' + limit + '分以内の学校が見つかりませんでした。<br>時間の上限を伸ばして再検索してみてください。</div>';
+    return;
+  }
+
+  // 今後のイベントのみ対象（今日以降）
+  var today = new Date().toISOString().slice(0,10);
+  var evBySchool = {};
+  E.forEach(function(ev){
+    if(ev.d < today) return;
+    if(!evBySchool[ev.id]) evBySchool[ev.id] = [];
+    evBySchool[ev.id].push(ev);
+  });
+
+  // 一括DLボタン
+  var html = '<div class="search-result-header">';
+  html += '<div class="search-result-title">🚃 ' + station + '駅から' + limit + '分以内：' + srchResults.length + '校見つかりました</div>';
+  html += '<div class="search-result-note">電車乗車時間＋徒歩時間の合計。乗り換え時間は平均値で計算。実際は前後します。</div>';
+  html += '</div>';
+
+  // ICS一括DLボタン
+  html += '<div class="search-dl-row">';
+  html += '<button class="search-dl-btn" onclick="dlSearchICS()">📅 検索結果の全イベントを.ics DL</button>';
+  html += '</div>';
+
+  html += '<div class="search-school-list">';
+  for(var i=0;i<srchResults.length;i++){
+    var r = srchResults[i];
+    var s = r.s;
+    var sg = s.g||'co';
+    var glbl = sg==='f'?'👧 女子':sg==='m'?'👦 男子':'👫 共学';
+    var gcls = sg==='f'?'g-f':sg==='m'?'g-m':'g-co';
+    var evs = evBySchool[s.id] || [];
+
+    html += '<div class="search-school-card">';
+    html += '<div class="search-school-name">';
+    html += '<span class="search-school-time">⏱ ' + r.minutes + '分</span>';
+    html += '<a href="'+s.url+'" target="_blank" style="color:var(--ink);text-decoration:none;">'+s.name+'</a>';
+    html += ' <span class="g-badge '+gcls+'" style="font-size:10px;">'+glbl+'</span>';
+    html += '</div>';
+    html += '<div class="search-school-meta">🚃 電車'+r.train+'分 ＋ 徒歩'+r.walk+'分 ／ '+s.line+'</div>';
+
+    // イベント一覧
+    if(!evs.length){
+      html += '<div class="no-ev">今後のイベントはまだ登録されていません</div>';
+    } else {
+      html += '<div class="search-ev-list">';
+      var limit2 = Math.min(evs.length, 8);
+      for(var j=0;j<limit2;j++){
+        var ev = evs[j];
+        var d2 = new Date(ev.d);
+        var wd = WD[d2.getDay()];
+        var dStr = parseInt(ev.d.slice(5,7),10)+'/'+ parseInt(ev.d.slice(8,10),10) +'（'+wd+'）';
+        var tc = TC[ev.ty];
+        var isVerified = ev.nt && ev.nt.indexOf('✅') === 0;
+        var eidx = E.indexOf(ev);
+        html += '<div class="search-ev-item">';
+        html += '<span class="search-ev-date">'+dStr+'</span>';
+        html += '<span class="search-ev-type" style="background:'+tyBg(ev.ty)+';color:'+tyFg(ev.ty)+'">'+tc.em+' '+tc.lbl+'</span>';
+        html += '<span class="search-ev-title">'+(isVerified?'<span class="cf-badge">✅確定</span> ':'')+ev.ti+'</span>';
+        html += '<span class="search-ev-cal">';
+        html += '<button onclick="dlOne('+eidx+')" style="background:#1a1410;color:#fff;">📱</button>';
+        html += '<a href="'+gcalURL(ev)+'" target="_blank" style="background:#1a73e8;color:#fff;">📅</a>';
+        html += '</span>';
+        html += '</div>';
+      }
+      if(evs.length > 8){
+        html += '<div style="font-size:10px;color:var(--muted);padding-top:4px;">他 '+(evs.length-8)+' 件</div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function tyBg(ty){ return ty==='opn'?'#dbeafe':ty==='fes'?'#fce7f3':ty==='sod'?'#d1fae5':'#fef9c3'; }
+function tyFg(ty){ return ty==='opn'?'#1e40af':ty==='fes'?'#9d174d':ty==='sod'?'#065f46':'#713f12'; }
+
+function dlSearchICS(){
+  var today = new Date().toISOString().slice(0,10);
+  var ids = {};
+  srchResults.forEach(function(r){ ids[r.s.id] = true; });
+  var evs = E.filter(function(ev){ return ids[ev.id] && ev.d >= today; });
+  if(!evs.length){ alert('今後のイベントがありません'); return; }
+  dlICS(evs, 'station_search_events.ics');
+}
+
+// 初期化
+render();
+renderSchools();
+</script>
+</body>
+</html>
